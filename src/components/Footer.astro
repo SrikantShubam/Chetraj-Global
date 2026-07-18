@@ -1,0 +1,189 @@
+---
+type FooterLink = {
+  label: string;
+  href: string;
+  icon?: string;
+  external?: boolean;
+};
+
+type FooterColumn = {
+  index: string;
+  title: string;
+  links: FooterLink[];
+};
+
+const footerColumns: FooterColumn[] = [
+  {
+    index: '01',
+    title: 'Connect',
+    links: [
+      { label: 'WhatsApp', href: 'https://wa.me/919876500001', icon: 'i-wa', external: true },
+      { label: 'Instagram', href: 'https://instagram.com/theorbitsociety', icon: 'i-ig', external: true },
+      { label: 'Call support', href: 'tel:+919876500001', icon: 'i-ph' },
+    ],
+  },
+  {
+    index: '02',
+    title: 'Order support',
+    links: [
+      { label: 'Contact us', href: '#/info/contact' },
+      { label: 'Track order', href: '#/info/track' },
+      { label: 'Exchange & returns', href: '#/info/exchange' },
+      { label: 'Return policy', href: '#/info/returns' },
+      { label: 'Shipping policy', href: '#/info/shipping' },
+      { label: 'Size chart', href: '#/info/sizechart' },
+      { label: 'FAQ', href: '#/info/faq' },
+    ],
+  },
+  {
+    index: '03',
+    title: 'Legal & compliance',
+    links: [
+      { label: 'Terms & conditions', href: '#/info/terms' },
+      { label: 'Privacy policy', href: '#/info/privacy' },
+      { label: 'Cookie policy', href: '#/info/cookies' },
+    ],
+  },
+  {
+    index: '04',
+    title: 'The Orbit',
+    links: [
+      { label: 'Our story', href: '#/info/story' },
+      { label: 'Careers', href: '#/info/careers' },
+      { label: 'Blog', href: '#/info/blog' },
+      { label: 'Style guide', href: '#/info/styleguide' },
+    ],
+  },
+];
+---
+
+<footer>
+  <div class="wrap">
+    <div class="footWordmark">
+      <img src="/footer-wordmark-mask.png" alt="THE ORBIT SOCIETY" />
+    </div>
+    <div class="footGrid">
+      {footerColumns.map((column) => (
+        <div class="fcol">
+          <h4><b>{column.index}</b>{column.title}</h4>
+          {column.links.map((link) => (
+            <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
+              {link.icon && <svg><use href={`#${link.icon}`}></use></svg>}
+              {link.label}
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="footBottom">
+      <span>© 2026 The Orbit Society</span>
+      <span>Streetwear From Next Dimension</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    overflow: hidden;
+    padding-top: 90px;
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .footWordmark {
+    width: min(100%, 1120px);
+    margin: 0 auto 74px;
+    user-select: none;
+  }
+
+  .footWordmark img {
+    width: 100%;
+    height: auto;
+    filter: invert(36%) sepia(98%) saturate(2920%) hue-rotate(222deg) brightness(103%) contrast(101%);
+    transition: filter 0.6s;
+  }
+
+  .footWordmark:hover img {
+    filter: invert(96%) sepia(5%) saturate(124%) hue-rotate(182deg) brightness(100%) contrast(93%);
+  }
+
+  .footGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 38px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid rgba(242, 243, 244, 0.16);
+  }
+
+  .fcol h4 {
+    margin-bottom: 20px;
+    color: rgba(242, 243, 244, 0.55);
+    font-family: var(--fm);
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .fcol h4 b {
+    margin-right: 8px;
+    color: var(--blue-soft);
+    font-weight: 500;
+  }
+
+  .fcol a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    color: rgba(242, 243, 244, 0.85);
+    font-size: 14px;
+    transition: color 0.25s, transform 0.25s;
+  }
+
+  .fcol a:hover {
+    color: #fff;
+    transform: translateX(4px);
+  }
+
+  .fcol a svg {
+    width: 15px;
+    height: 15px;
+    opacity: 0.7;
+  }
+
+  .footBottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 0;
+    color: rgba(242, 243, 244, 0.45);
+    font-family: var(--fm);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .footGrid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    footer {
+      padding-top: 72px;
+    }
+
+    .footWordmark {
+      width: 100%;
+      margin-bottom: 46px;
+    }
+
+    .footGrid {
+      grid-template-columns: 1fr;
+      gap: 26px 20px;
+      padding-bottom: 44px;
+    }
+  }
+</style>

@@ -1,0 +1,512 @@
+---
+const navItems = [
+  { label: 'Collections', href: '#/collections', key: 'collections' },
+  { label: 'Shop', href: '#/shop', key: 'shop' },
+  { label: 'Featured', href: '#/featured', key: 'featured' },
+  { label: 'Sale', href: '#/sale', key: 'sale' },
+];
+
+const iconButtons = [
+  { id: 'btnSearch', label: 'Search', icon: 'i-search' },
+  { id: 'btnCart', label: 'Cart', icon: 'i-cart', badgeId: 'cartBdg' },
+  { id: 'btnWish', label: 'Wishlist', icon: 'i-bmk', badgeId: 'wishBdg' },
+  { id: 'btnAcc', label: 'Account', icon: 'i-user' },
+];
+---
+
+<svg width="0" height="0" class="icon-sprite" aria-hidden="true">
+  <defs>
+    <mask id="logoGap" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="146">
+      <rect width="200" height="146" fill="#fff" />
+      <circle cx="165.23" cy="33.51" r="36.5" fill="#000" />
+    </mask>
+  </defs>
+  <symbol id="i-logo" viewBox="0 0 200 146">
+    <rect x="14.75" y="24.75" width="170.5" height="106.5" rx="29.25" fill="none" stroke="currentColor" stroke-width="23.2" mask="url(#logoGap)" />
+    <circle cx="165.23" cy="33.51" r="30.5" fill="currentColor" />
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+  </symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24">
+    <path d="M4 6h2l2.2 10.5A2 2 0 0 0 10.16 18h7.9a2 2 0 0 0 1.96-1.6L21.5 9H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="10.5" cy="21" r="1.4" fill="currentColor" />
+    <circle cx="17.5" cy="21" r="1.4" fill="currentColor" />
+  </symbol>
+  <symbol id="i-bmk" viewBox="0 0 24 24">
+    <path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4.2L6 21V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24">
+    <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+  </symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24">
+    <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Zm4.4 12.6c-.2.6-1.2 1.1-1.7 1.2-.4 0-.9.2-3.1-.7-2.6-1-4.2-3.7-4.4-3.9-.1-.2-1-1.4-1-2.6s.6-1.8.9-2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .6-.2 1.1Z" fill="currentColor" />
+  </symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2" />
+    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+    <circle cx="17.2" cy="6.8" r="1.3" fill="currentColor" />
+  </symbol>
+  <symbol id="i-ph" viewBox="0 0 24 24">
+    <path d="M6.6 3.8 8.9 3c.5-.2 1 .1 1.2.5l1.3 2.9c.2.4.1.9-.3 1.2l-1.5 1.2a12.6 12.6 0 0 0 5.6 5.6l1.2-1.5c.3-.4.8-.5 1.2-.3l2.9 1.3c.4.2.7.7.5 1.2l-.8 2.3c-.2.5-.7.9-1.2.9A16.3 16.3 0 0 1 5.7 5c0-.5.4-1 .9-1.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+  </symbol>
+</svg>
+
+<header id="hdr">
+  <div class="hleft">
+    <a class="logopill" href="#/" aria-label="The Orbit Society - Home">
+      <svg class="brandLogo orbitMark" viewBox="-34 -34 268 214" aria-hidden="true">
+        <path
+          id="navLogoTrack"
+          d="M165.23,33.51 L168.01,27.33 A29.25 29.25 0 0 1 185.25,54 L185.25,102 A29.25 29.25 0 0 1 156,131.25 L44,131.25 A29.25 29.25 0 0 1 14.75,102 L14.75,54 A29.25 29.25 0 0 1 44,24.75 L156,24.75 A29.25 29.25 0 0 1 168.01,27.33 L165.23,33.51"
+          fill="none"
+          stroke="none"
+        />
+        <rect
+          x="14.75"
+          y="24.75"
+          width="170.5"
+          height="106.5"
+          rx="29.25"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="23.2"
+        />
+        <circle
+          id="navLogoBall"
+          cx="165.23"
+          cy="33.51"
+          r="30.5"
+          fill="currentColor"
+          stroke="var(--paper)"
+          stroke-width="4"
+        />
+      </svg>
+    </a>
+    <nav class="navpill" aria-label="Primary">
+      {navItems.map((item) => (
+        <a href={item.href} data-nav={item.key}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+
+  <div class="hright">
+    {iconButtons.map((button) => (
+      <button class="icbtn" id={button.id} aria-label={button.label}>
+        <svg><use href={`#${button.icon}`}></use></svg>
+        {button.badgeId && <span class="bdg hidden" id={button.badgeId}>0</span>}
+      </button>
+    ))}
+    <button class="icbtn burger close" id="btnMenu" aria-label="Menu" aria-controls="mmenu" aria-expanded="false">
+      <svg><use href="#i-menu"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div id="mmenu">
+  <button class="mobileMenuAction mobileSearch" id="btnSearchMobile" aria-label="Search">
+    <svg><use href="#i-search"></use></svg>
+    <span>Search</span>
+  </button>
+  <a href="#/" data-mm>Home</a>
+  {navItems.map((item) => (
+    <a href={item.href} data-mm>{item.label}</a>
+  ))}
+  <div class="mobileMenuBottom">
+    <button class="mobileMenuAction" id="btnAccMobile" aria-label="Account">
+      <svg><use href="#i-user"></use></svg>
+      <span>Account</span>
+    </button>
+    <div class="mfoot">The Orbit Society - From Next Dimension</div>
+  </div>
+</div>
+
+<script is:inline>
+  const header = document.querySelector('#hdr');
+  const menu = document.querySelector('#mmenu');
+  const menuButton = document.querySelector('#btnMenu');
+  const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
+  const logoTrack = document.querySelector('#navLogoTrack');
+  const logoBall = document.querySelector('#navLogoBall');
+  const logoLink = document.querySelector('.logopill');
+  let logoRunning = false;
+
+  const setHeaderState = () => {
+    header?.classList.toggle('scrolled', window.scrollY > 12);
+  };
+
+  const setActiveNav = () => {
+    const key = window.location.hash.replace(/^#\/?/, '').split('/')[0];
+    navLinks.forEach((link) => {
+      link.classList.toggle('on', link.getAttribute('data-nav') === key);
+    });
+  };
+
+  const closeMenu = () => {
+    menu?.classList.remove('open');
+    menuButton?.classList.remove('open');
+    menuButton?.classList.add('close');
+    menuButton?.setAttribute('aria-expanded', 'false');
+  };
+
+  menuButton?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('open') ?? false;
+    menuButton.classList.toggle('open', isOpen);
+    menuButton.classList.toggle('close', !isOpen);
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.querySelectorAll('[data-mm]').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  logoLink?.addEventListener('mouseenter', () => {
+    if (
+      logoRunning ||
+      !logoTrack ||
+      !logoBall ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    logoRunning = true;
+    const trackLength = logoTrack.getTotalLength();
+    const startTime = performance.now();
+    const duration = 2100;
+    const ease = (t) => t * t * (3 - 2 * t);
+
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const point = logoTrack.getPointAtLength(ease(progress) * trackLength);
+      logoBall.setAttribute('cx', String(point.x));
+      logoBall.setAttribute('cy', String(point.y));
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+        return;
+      }
+
+      logoRunning = false;
+    };
+
+    requestAnimationFrame(step);
+  });
+
+  window.addEventListener('scroll', setHeaderState, { passive: true });
+  window.addEventListener('hashchange', setActiveNav);
+  setHeaderState();
+  setActiveNav();
+</script>
+
+<style>
+  .icon-sprite {
+    position: absolute;
+  }
+
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 2vw;
+    transition: padding 0.35s;
+  }
+
+  .hleft {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logopill {
+    display: grid;
+    height: 44px;
+    place-items: center;
+  }
+
+  .brandLogo {
+    width: 62px;
+    height: auto;
+    object-fit: contain;
+    color: var(--blue);
+  }
+
+  .navpill {
+    position: absolute;
+    left: 50%;
+    display: flex;
+    height: 38px;
+    align-items: center;
+    padding: 0 8px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: rgba(242, 243, 244, 0.55);
+    backdrop-filter: blur(10px);
+    transform: translateX(-50%);
+  }
+
+  .navpill a {
+    position: relative;
+    padding: 0 16px;
+    font-family: var(--fd);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 36px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+
+  .navpill a:hover,
+  .navpill a.on {
+    color: var(--blue);
+  }
+
+  .navpill a.on::after {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--blue);
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .hright {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .icbtn {
+    position: relative;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(13, 13, 13, 0.07);
+    transition: transform 0.25s, background 0.25s, color 0.25s;
+  }
+
+  .icbtn:hover {
+    color: var(--paper);
+    background: var(--blue);
+    transform: translateY(-2px);
+  }
+
+  #btnMenu.open {
+    color: var(--paper);
+    background: var(--blue);
+  }
+
+  .icbtn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .icbtn .bdg {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    display: grid;
+    min-width: 18px;
+    height: 18px;
+    place-items: center;
+    padding: 0 4px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--blue);
+    font-family: var(--fm);
+    font-size: 10px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  header.scrolled {
+    padding: 10px 2vw;
+  }
+
+  header.scrolled .icbtn {
+    box-shadow: 0 6px 18px rgba(13, 13, 13, 0.14);
+  }
+
+  .burger {
+    display: none;
+  }
+
+  #mmenu {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 60;
+    padding: 96px 8vw 34px;
+    overflow-y: auto;
+    background: var(--paper);
+    transform: translateY(-102%);
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  #mmenu.open {
+    transform: none;
+  }
+
+  #mmenu a {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--fnh);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  #mmenu a:hover {
+    color: var(--blue);
+  }
+
+  .mobileMenuAction {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    font-family: var(--fnh);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+
+  .mobileMenuAction:hover {
+    color: var(--blue);
+  }
+
+  .mobileMenuAction svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobileSearch {
+    width: min(100%, 420px);
+    margin-bottom: 18px;
+    height: 46px;
+    justify-content: flex-start;
+    padding: 0 24px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: rgba(242, 243, 244, 0.55);
+    box-shadow: 0 14px 32px rgba(13, 13, 13, 0.12);
+    backdrop-filter: blur(10px);
+    font-family: var(--fnh);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 44px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .mobileMenuBottom {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 34px;
+    padding-top: 44px;
+  }
+
+  #mmenu .mfoot {
+    margin-top: 34px;
+    color: var(--muted);
+    font-family: var(--fm);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1120px) {
+    .navpill a {
+      padding: 0 12px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .navpill {
+      display: none;
+    }
+
+    .burger {
+      display: grid;
+    }
+
+    #btnSearch,
+    #btnAcc {
+      display: none;
+    }
+
+    #btnWish {
+      order: 1;
+    }
+
+    #btnCart {
+      order: 2;
+    }
+
+    #btnMenu {
+      order: 3;
+    }
+
+    .icbtn:hover {
+      color: inherit;
+      background: #fff;
+      transform: none;
+    }
+
+    #btnMenu.open {
+      color: var(--paper);
+      background: var(--blue);
+    }
+  }
+
+  @media (max-width: 560px) {
+    header {
+      gap: 10px;
+      padding: 10px 2vw;
+    }
+
+    header.scrolled {
+      padding: 10px 2vw;
+    }
+
+    .hleft {
+      gap: 10px;
+    }
+
+    .brandLogo {
+      width: 54px;
+    }
+
+    .icbtn {
+      width: 38px;
+      height: 38px;
+    }
+  }
+</style>

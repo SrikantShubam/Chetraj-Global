@@ -1,0 +1,111 @@
+@import "@fontsource/michroma";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource/inter";
+@import "@fontsource/ibm-plex-mono";
+@import "tailwindcss";
+
+:root {
+  --blue: #0015BA;
+  --blue-hi: #1E39E8;
+  --blue-soft: #3D5CFF;
+  --paper: #F1F2F4;
+  --steel: #B5BCC4;
+  --ink: #0D0D0D;
+  --mag: #D139CC;
+  --pur: #5A2D91;
+  --line: rgba(13, 13, 13, 0.14);
+  --line2: rgba(13, 13, 13, 0.055);
+  --muted: rgba(13, 13, 13, 0.62);
+  --fd: "Michroma", sans-serif;
+  --fnh: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk", "Helvetica Neue", "Inter", sans-serif;
+  --fh: "Inter Tight Variable", "Inter Tight", sans-serif;
+  --fb: "Inter", sans-serif;
+  --fm: "IBM Plex Mono", monospace;
+  --r-lg: 28px;
+  --r-md: 18px;
+  --sh: 0 22px 50px -18px rgba(13, 13, 13, 0.28);
+}
+
+@theme {
+  --color-brand-blue: var(--blue);
+  --color-brand-blue-hi: var(--blue-hi);
+  --color-brand-blue-soft: var(--blue-soft);
+  --color-brand-paper: var(--paper);
+  --color-brand-steel: var(--steel);
+  --color-brand-ink: var(--ink);
+  --color-brand-mag: var(--mag);
+  --color-brand-pur: var(--pur);
+  --font-display: "Michroma", sans-serif;
+  --font-neue-haas: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk", "Helvetica Neue", "Inter", sans-serif;
+  --font-heading: "Inter Tight Variable", "Inter Tight", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--fb);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(1400px, 92vw);
+  margin: 0 auto;
+}
+
+#page-content {
+  min-height: 70vh;
+}
+
+.blank-page {
+  min-height: 68vh;
+}

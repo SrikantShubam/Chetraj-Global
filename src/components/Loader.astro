@@ -1,0 +1,113 @@
+<div id="siteLoader" class="siteLoader" aria-hidden="true">
+  <div class="loaderInner">
+    <svg class="loaderLogo" viewBox="-34 -34 268 214" aria-hidden="true">
+      <path
+        id="loaderLogoTrack"
+        d="M165.23,33.51 L168.01,27.33 A29.25 29.25 0 0 1 185.25,54 L185.25,102 A29.25 29.25 0 0 1 156,131.25 L44,131.25 A29.25 29.25 0 0 1 14.75,102 L14.75,54 A29.25 29.25 0 0 1 44,24.75 L156,24.75 A29.25 29.25 0 0 1 168.01,27.33 L165.23,33.51"
+        fill="none"
+        stroke="none"
+      />
+      <rect
+        x="14.75"
+        y="24.75"
+        width="170.5"
+        height="106.5"
+        rx="29.25"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="23.2"
+      />
+      <circle
+        id="loaderLogoBall"
+        cx="165.23"
+        cy="33.51"
+        r="30.5"
+        fill="currentColor"
+        stroke="var(--steel)"
+        stroke-width="4"
+      />
+    </svg>
+    <div class="loaderText">The Orbit Society<br />Entering orbit...</div>
+  </div>
+</div>
+
+<script is:inline>
+  const loader = document.querySelector('#siteLoader');
+  const loaderTrack = document.querySelector('#loaderLogoTrack');
+  const loaderBall = document.querySelector('#loaderLogoBall');
+  let loaderFrame = 0;
+  const loaderStart = performance.now();
+  const loaderDuration = 2100;
+
+  const animateLoaderLogo = (now) => {
+    if (!loader || !loaderTrack || !loaderBall || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const trackLength = loaderTrack.getTotalLength();
+    const progress = ((now - loaderStart) % loaderDuration) / loaderDuration;
+    const eased = progress * progress * (3 - 2 * progress);
+    const point = loaderTrack.getPointAtLength(eased * trackLength);
+    loaderBall.setAttribute('cx', String(point.x));
+    loaderBall.setAttribute('cy', String(point.y));
+    loaderFrame = requestAnimationFrame(animateLoaderLogo);
+  };
+
+  const hideLoader = () => {
+    if (!loader) return;
+    loader.classList.add('off');
+    window.cancelAnimationFrame(loaderFrame);
+  };
+
+  requestAnimationFrame(animateLoaderLogo);
+  window.addEventListener('load', () => {
+    window.setTimeout(hideLoader, 650);
+  }, { once: true });
+  window.setTimeout(hideLoader, 2800);
+</script>
+
+<style>
+  .siteLoader {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    background: var(--steel);
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+
+  .siteLoader.off {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loaderInner {
+    display: grid;
+    place-items: center;
+  }
+
+  .loaderLogo {
+    width: 96px;
+    height: auto;
+  }
+
+  .loaderText {
+    margin-top: 20px;
+    color: rgba(13, 13, 13, 0.55);
+    font-family: var(--fm);
+    font-size: 10px;
+    letter-spacing: 0.34em;
+    line-height: 1.7;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .siteLoader {
+      display: none;
+    }
+  }
+</style>

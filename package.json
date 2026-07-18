@@ -1,5 +1,5 @@
 {
-  "name": "magenta-main",
+  "name": "orbit-society-website",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -9,9 +9,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.1.1"
+    "@astrojs/check": "^0.9.9",
+    "@fontsource-variable/inter-tight": "^5.2.7",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/michroma": "^5.2.8",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.1.1",
+    "sharp": "^0.35.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3"
   }
 }
