@@ -1,0 +1,346 @@
+---
+import ProductStripCard from './ProductStripCard.astro';
+
+const transitionModels = [
+  {
+    image: '/assets/transition-models/model-raglan-front-01.webp',
+    alt: 'Orbit Society raglan front portrait',
+  },
+  {
+    image: '/assets/transition-models/model-raglan-full-01.webp',
+    alt: 'Orbit Society raglan full body model',
+  },
+  {
+    image: '/assets/transition-models/model-stellar-front-01.webp',
+    alt: 'Orbit Society stellar tee front portrait',
+  },
+  {
+    image: '/assets/transition-models/model-stellar-full-01.webp',
+    alt: 'Orbit Society stellar tee full body model',
+  },
+  {
+    image: '/assets/transition-models/model-onepoint-front-01.webp',
+    alt: 'Orbit Society one point tee front portrait',
+  },
+];
+
+---
+
+<div class="transitionLayer" aria-labelledby="transition-title" data-hero-transition-layer>
+  <div class="transitionFrame">
+    <div class="stripTitle" id="transition-title" data-transition-reveal>THE ORBIT<br />SOCIETY</div>
+
+    <div class="stripTrackOuter" aria-label="Featured Orbit Society product strip">
+      <div class="stripTrack" data-transition-track>
+        <div class="stripBelt" data-transition-belt>
+          {
+            transitionModels.map((item, index) => (
+              <ProductStripCard
+                image={item.image}
+                alt={item.alt}
+                index={index}
+                tone={index % 2 === 0 ? 'blue' : 'white'}
+                eager={index < transitionModels.length}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="quoteBox" data-transition-reveal>
+      Built for future thinkers and creators - clothing as identity, community and exploration.
+    </div>
+
+    <a class="shopNowBig" href="#/shop" data-transition-reveal>SHOP NOW</a>
+  </div>
+</div>
+
+<script>
+  const transitionBelt = document.querySelector('[data-transition-belt]');
+
+  if (transitionBelt) {
+    let offset = 0;
+    let velocity = 0;
+    let setWidth = 0;
+    let paused = false;
+    let last = performance.now();
+    const speed = 42;
+    const sourceCount = transitionBelt.children.length;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const applyTone = (card, index) => {
+      if (!(card instanceof HTMLElement)) return;
+      card.classList.toggle('blue', index % 2 === 0);
+      card.classList.toggle('white', index % 2 !== 0);
+      card.dataset.cardIndex = String(index);
+    };
+
+    const measure = () => {
+      const originals = Array.from(transitionBelt.children).slice(0, sourceCount);
+      setWidth = originals.reduce((total, card) => total + card.getBoundingClientRect().width, 0);
+    };
+
+    const buildLoop = () => {
+      Array.from(transitionBelt.querySelectorAll('[data-clone-card="true"]')).forEach((clone) => clone.remove());
+
+      const originals = Array.from(transitionBelt.children).slice(0, sourceCount);
+      originals.forEach((card, index) => applyTone(card, index));
+
+      measure();
+
+      let globalIndex = sourceCount;
+      while (transitionBelt.scrollWidth < window.innerWidth * 2 + setWidth) {
+        originals.forEach((card) => {
+          const clone = card.cloneNode(true);
+          if (clone instanceof HTMLElement) {
+            clone.setAttribute('aria-hidden', 'true');
+            clone.setAttribute('data-clone-card', 'true');
+            clone.tabIndex = -1;
+            applyTone(clone, globalIndex);
+          }
+          transitionBelt.appendChild(clone);
+          globalIndex += 1;
+        });
+      }
+
+      measure();
+    };
+
+    window.addEventListener('resize', buildLoop);
+    buildLoop();
+    transitionBelt.addEventListener('pointerover', (event) => {
+      if (event.target instanceof Element && event.target.closest('.productCard')) paused = true;
+    });
+    transitionBelt.addEventListener('pointerout', (event) => {
+      if (event.target instanceof Element && event.target.closest('.productCard')) paused = false;
+    });
+    transitionBelt.addEventListener('focusin', (event) => {
+      if (event.target instanceof Element && event.target.closest('.productCard')) paused = true;
+    });
+    transitionBelt.addEventListener('focusout', (event) => {
+      if (event.target instanceof Element && event.target.closest('.productCard')) paused = false;
+    });
+
+    const loop = (now) => {
+      const delta = Math.min((now - last) / 1000, 0.05);
+      last = now;
+
+      const target = paused || reducedMotion.matches ? 0 : speed;
+      velocity += (target - velocity) * 0.09;
+
+      if (velocity > 0.01) {
+        offset -= velocity * delta;
+        if (setWidth && offset <= -setWidth) offset += setWidth;
+        transitionBelt.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
+      }
+
+      requestAnimationFrame(loop);
+    };
+
+    requestAnimationFrame(loop);
+  }
+</script>
+
+<style>
+  .transitionLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  .transitionFrame {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .stripTitle {
+    position: absolute;
+    top: 13vh;
+    left: 6vw;
+    display: none;
+    font-family: var(--fd);
+    font-size: clamp(26px, 3vw, 46px);
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .stripTrackOuter {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100vw;
+    overflow: hidden;
+    transform: translateY(-58%);
+  }
+
+  .stripTrack {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .stripBelt {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .quoteBox {
+    position: absolute;
+    bottom: 12vh;
+    left: 6vw;
+    max-width: 330px;
+    padding: 10px 30px;
+    color: rgba(13, 13, 13, 0.8);
+    font-family: var(--fb);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .quoteBox::before,
+  .quoteBox::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 15px;
+    border: 3px solid var(--ink);
+  }
+
+  .quoteBox::before {
+    left: 0;
+    border-right: none;
+  }
+
+  .quoteBox::after {
+    right: 0;
+    border-left: none;
+  }
+
+  .shopNowBig {
+    position: absolute;
+    bottom: 9vh;
+    right: 5vw;
+    color: var(--ink);
+    font-family: var(--fd);
+    font-size: clamp(28px, 3.8vw, 62px);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    transition: color 0.3s ease;
+  }
+
+  .shopNowBig:hover {
+    color: var(--blue);
+  }
+
+  .stripTitle,
+  .quoteBox,
+  .shopNowBig {
+    opacity: 0;
+    transform: translateY(22px);
+    will-change: opacity, transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shopNowBig {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .transitionLayer {
+      --mobile-transition-blur-overlap: 30px;
+      --mobile-transition-blur-height: 96px;
+      position: relative;
+      inset: auto;
+      min-height: auto;
+      padding: calc(var(--mobile-transition-blur-height) - var(--mobile-transition-blur-overlap)) 0 128px;
+      overflow: visible;
+      opacity: 1 !important;
+      pointer-events: auto;
+    }
+
+    .transitionLayer::before {
+      position: absolute;
+      top: calc(-1 * var(--mobile-transition-blur-overlap));
+      left: -10%;
+      z-index: 0;
+      width: 120%;
+      height: var(--mobile-transition-blur-height);
+      background: #F1F2F4;
+      filter: blur(10px);
+      transform: translateZ(0);
+      content: "";
+      pointer-events: none;
+    }
+
+    .transitionFrame {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: auto;
+    }
+
+    .stripTitle {
+      display: none;
+    }
+
+    .stripTrackOuter {
+      order: 2;
+      position: static;
+      width: 100%;
+      max-width: 100%;
+      overflow: clip;
+      padding: 0;
+      transform: none;
+    }
+
+    .stripTrack,
+    .stripBelt {
+      width: max-content;
+      max-width: none;
+      overflow: visible;
+    }
+
+    .stripBelt {
+      display: flex;
+    }
+
+    .quoteBox {
+      order: 1;
+      position: static;
+      margin: 0 6vw 34px;
+    }
+
+    .shopNowBig {
+      order: 3;
+      position: static;
+      display: block;
+      margin: 34px 6vw 0;
+      font-size: clamp(34px, 12vw, 58px);
+    }
+
+    .stripTitle,
+    .quoteBox,
+    .shopNowBig {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .transitionLayer {
+      --mobile-transition-blur-overlap: 68px;
+      --mobile-transition-blur-height: 140px;
+      padding-bottom: 148px;
+    }
+  }
+</style>

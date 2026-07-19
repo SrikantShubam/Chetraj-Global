@@ -1,0 +1,88 @@
+---
+interface Props {
+  href?: string;
+  image: string;
+  alt: string;
+  scale?: number;
+  tone?: 'blue' | 'white';
+  eager?: boolean;
+  index?: number;
+}
+
+const {
+  href = '#/shop',
+  image,
+  alt,
+  scale = 1,
+  tone = 'white',
+  eager = false,
+  index = 0,
+} = Astro.props;
+---
+
+<a
+  class:list={['productCard', tone]}
+  href={href}
+  aria-label={`Shop ${alt}`}
+  data-card-index={index}
+  style={`--product-scale: ${scale};`}
+>
+  <span class="productCardInner">
+    <img src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} />
+  </span>
+</a>
+
+<style>
+  .productCard {
+    flex: 0 0 auto;
+    width: clamp(150px, 12.6vw, 215px);
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .productCard.blue {
+    background: rgba(0, 21, 186, 0.62);
+  }
+
+  .productCardInner {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+  }
+
+  .productCard img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1);
+    transform-origin: 50% 50%;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .productCard:hover img,
+  .productCard:focus-visible img {
+    transform: scale(1.04);
+  }
+
+  .productCard.blue img {
+    mix-blend-mode: luminosity;
+    filter: contrast(1.04);
+    opacity: 0.88;
+  }
+
+  @media (max-width: 900px) {
+    .productCard {
+      width: clamp(150px, 42vw, 210px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .productCard img {
+      transition: none;
+    }
+  }
+</style>

@@ -2,48 +2,179 @@
 import Button from './Button.astro';
 import Container from './Container.astro';
 import HeroBackground from './HeroBackground.astro';
+import HeroTransition from './HeroTransition.astro';
 import heroSlides from '../data/heroSlides.json';
 
 const firstSlide = heroSlides[0];
 ---
 
-<section class="heroStage" aria-labelledby="hero-title">
-  <HeroBackground />
-  <Container>
-    <div class="heroForeground">
-      <div class="heroCopy">
-        <div class="kick">Fall 2026 capsule</div>
-        <h1 id="hero-title">THE ORBIT<br />SOCIETY</h1>
-        <p class="heroSub" data-hero-copy="subheading">{firstSlide.subheading}</p>
-        <p class="heroBody">
-          <span data-hero-copy="body">{firstSlide.body}</span>
-        </p>
-        <div class="heroTick" data-hero-copy="transmission">{firstSlide.transmission}</div>
-        <div class="heroCtas">
-          <Button href="#/shop">Shop the drop</Button>
-          <Button href="#/featured" variant="secondary">View featured</Button>
+<section class="heroStage" id="hero-stage" aria-labelledby="hero-title" data-hero-morph-stage>
+  <div class="heroPin">
+    <HeroBackground />
+    <Container>
+      <div class="heroForeground">
+        <div class="heroCopy" data-hero-left>
+          <div class="kick">Fall 2026 capsule</div>
+          <h1 id="hero-title"><span>THE ORBIT</span><span class="pt-4">SOCIETY</span></h1>
+          <p class="heroSub" data-hero-copy="subheading">{firstSlide.subheading}</p>
+          <p class="heroBody">
+            <span data-hero-copy="body">{firstSlide.body}</span>
+          </p>
+          <div class="heroTick" data-hero-copy="transmission">{firstSlide.transmission}</div>
+          <p class="mobileHeroText">
+            Premium futuristic streetwear blending space-inspired innovation, contemporary street culture and timeless luxury — built for future thinkers and creators.
+          </p>
+          <div class="mobileHeroTick">Cut oversized · built to evolve</div>
+          <div class="heroCtas">
+            <Button href="#/shop">SHOW NOW</Button>
+            <Button href="#/featured" variant="secondary">THE COLLECTION</Button>
+        </div>
+        <div class="dots" aria-label="Hero slideshow controls">
+          <button class="dot on" type="button" data-hero-dot="0" aria-label="Show hero slide 1"></button>
+          <button class="dot" type="button" data-hero-dot="1" aria-label="Show hero slide 2"></button>
+          <button class="dot" type="button" data-hero-dot="2" aria-label="Show hero slide 3"></button>
+          <button class="dot" type="button" data-hero-dot="3" aria-label="Show hero slide 4"></button>
+          <button class="dot" type="button" data-hero-dot="4" aria-label="Show hero slide 5"></button>
+        </div>
+        </div>
+        <div class="heroImageCol" aria-hidden="true"></div>
       </div>
-      <div class="dots" aria-label="Hero slideshow controls">
-        <button class="dot on" type="button" data-hero-dot="0" aria-label="Show hero slide 1"></button>
-        <button class="dot" type="button" data-hero-dot="1" aria-label="Show hero slide 2"></button>
-        <button class="dot" type="button" data-hero-dot="2" aria-label="Show hero slide 3"></button>
-        <button class="dot" type="button" data-hero-dot="3" aria-label="Show hero slide 4"></button>
-        <button class="dot" type="button" data-hero-dot="4" aria-label="Show hero slide 5"></button>
-      </div>
-      </div>
-      <div class="heroImageCol" aria-hidden="true"></div>
-    </div>
-  </Container>
+    </Container>
+    <HeroTransition />
+    <div class="scrollHint" data-scroll-hint>Scroll</div>
+  </div>
 </section>
+
+<script>
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const lerp = (start, end, progress) => start + (end - start) * progress;
+  const ease = (progress) => (progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const stage = document.querySelector('[data-hero-morph-stage]');
+    const heroLeft = document.querySelector('[data-hero-left]');
+    const cosmoBack = document.querySelector('#cosmoBack');
+    const cosmoFront = document.querySelector('#cosmoFront');
+    const modelWrap = document.querySelector('#modelWrap');
+    const transitionLayer = document.querySelector('[data-hero-transition-layer]');
+    const transitionTrack = document.querySelector('[data-transition-track]');
+    const transitionTitle = document.querySelector('.stripTitle');
+    const transitionQuote = document.querySelector('.quoteBox');
+    const transitionShop = document.querySelector('.shopNowBig');
+    const scrollHint = document.querySelector('[data-scroll-hint]');
+    const desktop = matchMedia('(min-width: 901px)');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!stage || !heroLeft || !cosmoBack || !cosmoFront || !modelWrap || !transitionLayer || !transitionTrack) return;
+
+    let stageTop = 0;
+    let stageHeight = 0;
+    let viewportWidth = 0;
+    let viewportHeight = 0;
+    let ticking = false;
+
+    const measure = () => {
+      viewportWidth = window.innerWidth;
+      viewportHeight = window.innerHeight;
+      stageTop = stage.getBoundingClientRect().top + window.scrollY;
+      stageHeight = stage.getBoundingClientRect().height;
+    };
+
+    const clearMorph = () => {
+      [heroLeft, cosmoBack, cosmoFront, modelWrap, transitionLayer, transitionTrack, transitionTitle, transitionQuote, transitionShop, scrollHint]
+        .filter(Boolean)
+        .forEach((element) => element.removeAttribute('style'));
+    };
+
+    const morphActive = () => desktop.matches && !reducedMotion.matches;
+
+    const rise = (element, progress, delay) => {
+      if (!element) return;
+      const visible = clamp((progress - delay) / 0.5, 0, 1);
+      element.style.opacity = String(visible);
+      element.style.transform = `translateY(${(1 - visible) * 28}px)`;
+    };
+
+    const morph = () => {
+      ticking = false;
+
+      if (!morphActive()) {
+        clearMorph();
+        return;
+      }
+
+      const progress = clamp((window.scrollY - stageTop) / Math.max(stageHeight - viewportHeight, 1), 0, 1);
+      const sceneProgress = ease(clamp(progress / 0.52, 0, 1));
+      const stripProgress = ease(clamp((progress - 0.56) / 0.42, 0, 1));
+      const sceneShift = lerp(0, -12, sceneProgress);
+      const cosmoTransform = `translateX(${sceneShift}vw) scale(${lerp(1, 0.92, sceneProgress)})`;
+
+      cosmoBack.style.transform = cosmoTransform;
+      cosmoFront.style.transform = cosmoTransform;
+      modelWrap.style.transform = `translateX(calc(-50% + ${sceneShift}vw)) scale(${lerp(1, 0.88, sceneProgress)})`;
+      heroLeft.style.transform = `translateX(${-sceneProgress * 46}vw)`;
+      heroLeft.style.opacity = String(Math.max(0, 1 - sceneProgress * 1.7));
+      heroLeft.style.pointerEvents = sceneProgress > 0.3 ? 'none' : 'auto';
+
+      if (scrollHint) {
+        scrollHint.style.opacity = String(Math.max(0, 1 - progress * 3.2));
+      }
+
+      transitionLayer.style.opacity = String(stripProgress);
+      transitionLayer.style.pointerEvents = stripProgress > 0.6 ? 'auto' : 'none';
+      transitionTrack.style.transform = `translateX(${lerp(viewportWidth, 0, stripProgress)}px)`;
+
+      rise(transitionTitle, stripProgress, 0);
+      rise(transitionQuote, stripProgress, 0.12);
+      rise(transitionShop, stripProgress, 0.22);
+    };
+
+    const requestMorph = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(morph);
+      }
+    };
+
+    window.addEventListener('scroll', requestMorph, { passive: true });
+    window.addEventListener('resize', () => {
+      measure();
+      requestMorph();
+    });
+    desktop.addEventListener?.('change', () => {
+      clearMorph();
+      measure();
+      requestMorph();
+    });
+    reducedMotion.addEventListener?.('change', () => {
+      clearMorph();
+      measure();
+      requestMorph();
+    });
+
+    measure();
+    requestMorph();
+    window.addEventListener('load', () => {
+      measure();
+      requestMorph();
+    });
+  });
+</script>
 
 <style>
   .heroStage {
     position: relative;
-    min-height: 100vh;
-    overflow: hidden;
+    height: 340vh;
     background:
       radial-gradient(130% 95% at 50% 40%, rgba(242, 243, 244, 0) 40%, rgba(181, 188, 196, 0.55) 135%),
       var(--paper);
+  }
+
+  .heroPin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
   }
 
   .heroForeground {
@@ -53,11 +184,13 @@ const firstSlide = heroSlides[0];
     grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
     min-height: 100vh;
     padding: 140px 0 64px;
+    will-change: transform, opacity;
   }
 
   .heroCopy {
     align-self: center;
     width: min(560px, 100%);
+    will-change: transform, opacity;
   }
 
   .kick {
@@ -89,6 +222,10 @@ const firstSlide = heroSlides[0];
     line-height: 0.96;
   }
 
+  .heroCopy h1 span {
+    display: block;
+  }
+
   .heroSub {
     font-family: var(--fh);
     font-size: clamp(17px, 1.55vw, 23px);
@@ -112,6 +249,11 @@ const firstSlide = heroSlides[0];
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
+  }
+
+  .mobileHeroText,
+  .mobileHeroTick {
+    display: none;
   }
 
   .heroCtas {
@@ -211,15 +353,67 @@ const firstSlide = heroSlides[0];
     min-height: 620px;
   }
 
+  .scrollHint {
+    position: absolute;
+    right: var(--page-gutter);
+    bottom: 4.5vh;
+    z-index: 13;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(13, 13, 13, 0.5);
+    font-family: var(--fm);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    transition: opacity 0.4s ease;
+  }
+
+  .scrollHint::after {
+    width: 1.5px;
+    height: 34px;
+    background: linear-gradient(var(--ink), transparent);
+    animation: hint 1.6s ease-in-out infinite;
+    content: "";
+  }
+
+  @keyframes hint {
+    0%,
+    100% {
+      transform: translateY(-8px);
+      opacity: 0.35;
+    }
+
+    50% {
+      transform: translateY(8px);
+      opacity: 1;
+    }
+  }
+
   @media (max-width: 900px) {
     .heroStage {
-      min-height: auto;
+      height: auto;
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+
+    .heroPin {
+      position: relative;
+      height: auto;
+      min-height: 100svh;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     .heroForeground {
       grid-template-columns: 1fr;
-      min-height: auto;
-      padding: 116px 0 52px;
+      min-height: clamp(980px, 122svh, 1160px);
+      padding: 104px 0 0;
+    }
+
+    .heroCopy {
+      transform: none !important;
+      opacity: 1 !important;
     }
 
     .heroCopy {
@@ -227,27 +421,81 @@ const firstSlide = heroSlides[0];
     }
 
     .heroCopy h1 {
-      font-size: clamp(46px, 15vw, 82px);
+      max-width: 280px;
+      margin: 20px 0 24px;
+      font-size: 36px;
+      line-height: 0.98;
+      letter-spacing: 0.005em;
+    }
+
+    .heroCopy h1 span:first-child {
+      white-space: nowrap;
+    }
+
+    .heroSub,
+    .heroBody,
+    .heroTick {
+      display: none;
+    }
+
+    .mobileHeroText {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding-right: 31px;
+      color: var(--ink);
+      font-family: var(--fb);
+      font-size: 16px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .mobileHeroTick {
+      display: block;
+      margin-top: 38px;
+      color: rgba(13, 13, 13, 0.58);
+      font-family: var(--fm);
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .heroCtas {
+      position: relative;
+      z-index: 12;
+      display: grid;
+      width: max-content;
+      grid-template-columns: max-content;
+      gap: 18px;
+      margin-top: 34px;
     }
 
     .heroImageCol {
-      min-height: 480px;
-      margin-top: 18px;
+      min-height: 430px;
+      margin-top: -130px;
+    }
+
+    .scrollHint {
+      display: none;
     }
 
   }
 
   @media (max-width: 560px) {
     .heroForeground {
-      padding-top: 104px;
+      padding-top: 98px;
     }
 
-    .heroBody {
-      font-size: 14px;
+    .mobileHeroText {
+      max-width: 100%;
+      padding-right: 31px;
     }
 
     .heroImageCol {
-      min-height: 390px;
+      min-height: 500px;
     }
 
   }
@@ -256,6 +504,18 @@ const firstSlide = heroSlides[0];
     .heroCopy > *,
     .heroImageCol {
       transition: none;
+    }
+
+    .heroStage {
+      height: auto;
+    }
+
+    .heroPin {
+      position: relative;
+      height: auto;
+      min-height: 100svh;
+      overflow-x: clip;
+      overflow-y: visible;
     }
   }
 </style>
