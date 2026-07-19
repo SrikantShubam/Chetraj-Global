@@ -1,0 +1,192 @@
+[
+  {
+    "index": 1,
+    "category": "ui",
+    "source": "img",
+    "alt": "",
+    "mime": "image/webp",
+    "hash": "6cd063096960",
+    "file": "public/assets/reference-extract/ui/001-img-6cd063096960.webp"
+  },
+  {
+    "index": 2,
+    "category": "products",
+    "source": "img",
+    "alt": "EXO EVA X — Orbit Half-Zip worn back to camera, framed by the moon",
+    "mime": "image/webp",
+    "hash": "7b528828a54f",
+    "file": "public/assets/reference-extract/products/002-exo-eva-x-orbit-half-zip-worn-back-to-camera-framed-by-the-moon-7b528828a54f.webp"
+  },
+  {
+    "index": 3,
+    "category": "products",
+    "source": "img",
+    "alt": "Stellar Drift tee",
+    "mime": "image/jpeg",
+    "hash": "9ce3aced5485",
+    "file": "public/assets/reference-extract/products/003-stellar-drift-tee-9ce3aced5485.webp"
+  },
+  {
+    "index": 4,
+    "category": "products",
+    "source": "img",
+    "alt": "One Point tee",
+    "mime": "image/jpeg",
+    "hash": "84972eb1660b",
+    "file": "public/assets/reference-extract/products/004-one-point-tee-84972eb1660b.webp"
+  },
+  {
+    "index": 5,
+    "category": "products",
+    "source": "img",
+    "alt": "Orbit half-zip",
+    "mime": "image/jpeg",
+    "hash": "1a9e1a9a41bf",
+    "file": "public/assets/reference-extract/products/005-orbit-half-zip-1a9e1a9a41bf.webp"
+  },
+  {
+    "index": 6,
+    "category": "products",
+    "source": "img",
+    "alt": "Event Horizon acid-wash tee",
+    "mime": "image/jpeg",
+    "hash": "e5fbc2a22bfc",
+    "file": "public/assets/reference-extract/products/006-event-horizon-acid-wash-tee-e5fbc2a22bfc.webp"
+  },
+  {
+    "index": 7,
+    "category": "products",
+    "source": "img",
+    "alt": "Meteor track pants",
+    "mime": "image/jpeg",
+    "hash": "3556fec79ead",
+    "file": "public/assets/reference-extract/products/007-meteor-track-pants-3556fec79ead.webp"
+  },
+  {
+    "index": 8,
+    "category": "products",
+    "source": "img",
+    "alt": "Gridfall wide denim",
+    "mime": "image/jpeg",
+    "hash": "77c44e7f7124",
+    "file": "public/assets/reference-extract/products/008-gridfall-wide-denim-77c44e7f7124.webp"
+  },
+  {
+    "index": 8,
+    "category": "products",
+    "source": "img",
+    "alt": "Gridfall wide denim",
+    "mime": "image/jpeg",
+    "hash": "77c44e7f7124",
+    "file": "public/assets/reference-extract/products/008-gridfall-wide-denim-77c44e7f7124.webp",
+    "duplicateSource": "img",
+    "duplicateAlt": "Bottoms"
+  },
+  {
+    "index": 9,
+    "category": "products",
+    "source": "img",
+    "alt": "Cosmic Singularity raglan",
+    "mime": "image/jpeg",
+    "hash": "b0701897b37b",
+    "file": "public/assets/reference-extract/products/009-cosmic-singularity-raglan-b0701897b37b.webp"
+  },
+  {
+    "index": 9,
+    "category": "products",
+    "source": "img",
+    "alt": "Cosmic Singularity raglan",
+    "mime": "image/jpeg",
+    "hash": "b0701897b37b",
+    "file": "public/assets/reference-extract/products/009-cosmic-singularity-raglan-b0701897b37b.webp",
+    "duplicateSource": "img",
+    "duplicateAlt": "Cosmic Singularity raglan - front"
+  },
+  {
+    "index": 10,
+    "category": "products",
+    "source": "img",
+    "alt": "Stellar Drift — Deep Field",
+    "mime": "image/jpeg",
+    "hash": "226933a92f70",
+    "file": "public/assets/reference-extract/products/010-stellar-drift-deep-field-226933a92f70.webp"
+  },
+  {
+    "index": 11,
+    "category": "products",
+    "source": "img",
+    "alt": "Tops",
+    "mime": "image/jpeg",
+    "hash": "9e17e0aaf3f1",
+    "file": "public/assets/reference-extract/products/011-tops-9e17e0aaf3f1.webp"
+  },
+  {
+    "index": 11,
+    "category": "products",
+    "source": "img",
+    "alt": "Tops",
+    "mime": "image/jpeg",
+    "hash": "9e17e0aaf3f1",
+    "file": "public/assets/reference-extract/products/011-tops-9e17e0aaf3f1.webp",
+    "duplicateSource": "img",
+    "duplicateAlt": "Genesis 00 archive look"
+  },
+  {
+    "index": 12,
+    "category": "products",
+    "source": "img",
+    "alt": "Shirts & polos",
+    "mime": "image/jpeg",
+    "hash": "f984980c49a5",
+    "file": "public/assets/reference-extract/products/012-shirts-and-polos-f984980c49a5.webp"
+  },
+  {
+    "index": 14,
+    "category": "products",
+    "source": "img",
+    "alt": "Outerwear — coming soon",
+    "mime": "image/jpeg",
+    "hash": "5b37d1b5b2f9",
+    "file": "public/assets/reference-extract/products/014-outerwear-coming-soon-5b37d1b5b2f9.webp"
+  },
+  {
+    "index": 14,
+    "category": "products",
+    "source": "img",
+    "alt": "Outerwear — coming soon",
+    "mime": "image/jpeg",
+    "hash": "5b37d1b5b2f9",
+    "file": "public/assets/reference-extract/products/014-outerwear-coming-soon-5b37d1b5b2f9.webp",
+    "duplicateSource": "img",
+    "duplicateAlt": "Cosmic Singularity raglan - back"
+  },
+  {
+    "index": 15,
+    "category": "products",
+    "source": "img",
+    "alt": "EXO EVA X full look",
+    "mime": "image/webp",
+    "hash": "b7dbcc040ee9",
+    "file": "public/assets/reference-extract/products/015-exo-eva-x-full-look-b7dbcc040ee9.webp"
+  },
+  {
+    "index": 19,
+    "category": "ui",
+    "source": "css-url",
+    "alt": "",
+    "mime": "image/png",
+    "hash": "e9c0c9e6edf2",
+    "file": "public/assets/reference-extract/ui/019-css-url-e9c0c9e6edf2.webp"
+  },
+  {
+    "index": 19,
+    "category": "ui",
+    "source": "css-url",
+    "alt": "",
+    "mime": "image/png",
+    "hash": "e9c0c9e6edf2",
+    "file": "public/assets/reference-extract/ui/019-css-url-e9c0c9e6edf2.webp",
+    "duplicateSource": "css-url",
+    "duplicateAlt": ""
+  }
+]

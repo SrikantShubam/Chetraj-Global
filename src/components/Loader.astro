@@ -55,6 +55,7 @@
 
   const hideLoader = () => {
     if (!loader) return;
+    document.body.classList.add('loaded');
     loader.classList.add('off');
     window.cancelAnimationFrame(loaderFrame);
   };

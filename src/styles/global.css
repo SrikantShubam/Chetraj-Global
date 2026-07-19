@@ -2,6 +2,7 @@
 @import "@fontsource-variable/inter-tight";
 @import "@fontsource/inter";
 @import "@fontsource/ibm-plex-mono";
+@import "@fontsource/orbitron";
 @import "tailwindcss";
 
 :root {
@@ -21,6 +22,16 @@
   --fh: "Inter Tight Variable", "Inter Tight", sans-serif;
   --fb: "Inter", sans-serif;
   --fm: "IBM Plex Mono", monospace;
+  --fo: "Orbitron", sans-serif;
+  --page-gutter: clamp(16px, 2vw, 32px);
+  --page-max: 1800px;
+  --logo-visual-trim: 11px;
+  --logo-visual-trim-2: 22px;
+  --container: min(var(--page-max), calc(100% - var(--page-gutter) - var(--page-gutter)));
+  --nav-frame: min(
+    calc(var(--page-max) + var(--logo-visual-trim-2)),
+    calc(100% - var(--page-gutter) - var(--page-gutter) + var(--logo-visual-trim-2))
+  );
   --r-lg: 28px;
   --r-md: 18px;
   --sh: 0 22px 50px -18px rgba(13, 13, 13, 0.28);
@@ -40,6 +51,7 @@
   --font-heading: "Inter Tight Variable", "Inter Tight", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
+  --font-orbitron: "Orbitron", sans-serif;
 }
 
 html {
@@ -98,8 +110,29 @@ img {
 }
 
 .wrap {
-  width: min(1400px, 92vw);
+  width: var(--container);
   margin: 0 auto;
+}
+
+.container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.page-shell {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+@media (max-width: 560px) {
+  :root {
+    --page-gutter: 16px;
+  }
 }
 
 #page-content {

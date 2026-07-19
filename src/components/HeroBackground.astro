@@ -1,0 +1,561 @@
+---
+import heroSlides from '../data/heroSlides.json';
+---
+
+<div class="heroBg full-bleed" aria-hidden="true">
+  <div class="cosmo" id="cosmoBack">
+    <div class="moon"><img src="/hero-moon-texture.webp" alt="" /></div>
+    <svg class="orbSvg orbAnim" viewBox="0 0 1200 800">
+      <defs>
+        <radialGradient id="heroNodeGradBack" cx="32%" cy="28%" r="76%">
+          <stop offset="0" stop-color="#fff" />
+          <stop offset="0.38" stop-color="#FAFBFC" />
+          <stop offset="0.72" stop-color="#DDE2E7" />
+          <stop offset="1" stop-color="#9FAAB4" />
+        </radialGradient>
+      </defs>
+      <g transform="rotate(-6 600 400)"><g transform="translate(600 400)">
+        <path class="oArc" d="M -560 0 A 560 192 0 0 1 560 0" />
+        <circle class="oNode lite" cx="-320" cy="-158" r="4" fill="url(#heroNodeGradBack)" />
+      </g></g>
+      <g transform="rotate(-14 600 400)"><g transform="translate(600 400)">
+        <path class="oArc faint" d="M -620 0 A 620 238 0 0 1 620 0" />
+        <circle class="oNode lite" cx="210" cy="-224" r="3.4" fill="url(#heroNodeGradBack)" />
+      </g></g>
+      <g transform="rotate(5 600 400)"><g transform="translate(600 400)">
+        <path class="oArc dot" d="M -460 0 A 460 148 0 0 1 460 0" />
+      </g></g>
+      <g transform="rotate(-2 600 400)"><g transform="translate(600 400)">
+        <path class="oArc lite" d="M -300 0 A 300 96 0 0 1 300 0" />
+      </g></g>
+      <g transform="rotate(-6 600 400)"><g transform="translate(600 400)">
+        <circle class="oNode" r="3.4" fill="var(--ink)" opacity="0">
+          <animateMotion dur="30s" repeatCount="indefinite" path="M -560 0 a 560 192 0 1 0 1120 0 a 560 192 0 1 0 -1120 0" />
+          <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.5;0.5;1" dur="30s" repeatCount="indefinite" />
+        </circle>
+      </g></g>
+    </svg>
+  </div>
+  <div class="modelWrap" id="modelWrap">
+    {heroSlides.map((slide, index) => (
+      <img
+        class:list={['modelHero', index === 0 && 'active']}
+        src={slide.image}
+        alt={slide.alt}
+        data-hero-slide={index}
+        loading={index === 0 ? 'eager' : 'lazy'}
+      />
+    ))}
+  </div>
+  <div class="cosmo" id="cosmoFront">
+    <svg class="orbSvg orbAnim" viewBox="0 0 1200 800">
+      <defs>
+        <radialGradient id="heroNodeGradFront" cx="32%" cy="28%" r="76%">
+          <stop offset="0" stop-color="#fff" />
+          <stop offset="0.38" stop-color="#FAFBFC" />
+          <stop offset="0.72" stop-color="#DDE2E7" />
+          <stop offset="1" stop-color="#9FAAB4" />
+        </radialGradient>
+        <linearGradient id="cometGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0.5" stop-color="var(--blue)" stop-opacity="0" />
+          <stop offset="0.78" stop-color="var(--blue)" />
+          <stop offset="0.9" stop-color="var(--blue)" />
+          <stop offset="0.98" stop-color="var(--paper)" />
+        </linearGradient>
+        <filter id="cometBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" /></filter>
+        <filter id="headGlow" x="-260%" y="-260%" width="620%" height="620%"><feGaussianBlur stdDeviation="3.4" /></filter>
+      </defs>
+      <g transform="rotate(-6 600 400)"><g transform="translate(600 400)">
+        <path class="oArc" d="M -560 0 A 560 192 0 0 0 560 0" />
+        <path class="cometGlow" fill="none" stroke-width="7" filter="url(#cometBlur)" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-62" d="M -560 0 A 560 192 0 0 1 560 0">
+          <animate attributeName="stroke-dashoffset" values="-58;-66;-58" dur="9s" repeatCount="indefinite" />
+        </path>
+        <path fill="none" stroke="url(#cometGrad)" stroke-width="2.6" stroke-linecap="round" pathLength="100" stroke-dasharray="22 78" stroke-dashoffset="-62" d="M -560 0 A 560 192 0 0 1 560 0">
+          <animate attributeName="stroke-dashoffset" values="-58;-66;-58" dur="9s" repeatCount="indefinite" />
+        </path>
+        <circle class="cometHead" cx="459" cy="-110" r="3.4" fill="var(--paper)" filter="url(#headGlow)" />
+        <circle class="cometHead" cx="459" cy="-110" r="1.8" fill="#fff" />
+        <circle class="oNode" r="3.4" fill="var(--ink)">
+          <animateMotion dur="30s" repeatCount="indefinite" path="M -560 0 a 560 192 0 1 0 1120 0 a 560 192 0 1 0 -1120 0" />
+          <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="30s" repeatCount="indefinite" />
+        </circle>
+      </g></g>
+      <g transform="rotate(-14 600 400)"><g transform="translate(600 400)">
+        <path class="oArc faint" d="M -620 0 A 620 238 0 0 0 620 0" />
+        <circle class="oNode" cx="-388" cy="185" r="3" fill="var(--ink)" />
+        <circle class="oNode" cx="455" cy="162" r="2.4" fill="var(--ink)" />
+      </g></g>
+      <g transform="rotate(5 600 400)"><g transform="translate(600 400)">
+        <path class="oArc dot" d="M -460 0 A 460 148 0 0 0 460 0" />
+        <circle class="oNode lite" r="4.6" fill="url(#heroNodeGradFront)">
+          <animateMotion dur="44s" repeatCount="indefinite" path="M -460 0 a 460 148 0 1 0 920 0 a 460 148 0 1 0 -920 0" />
+        </circle>
+      </g></g>
+      <g transform="rotate(-2 600 400)"><g transform="translate(600 400)">
+        <path class="oArc lite" d="M -300 0 A 300 96 0 0 0 300 0" />
+      </g></g>
+    </svg>
+    <div class="darkPlanet"></div>
+  </div>
+  <div class="fx">
+    <span class="tw" style="left:16%;top:22%;animation-delay:.4s"></span>
+    <span class="tw lite" style="left:24%;top:58%;width:9px;height:9px;animation-delay:1.6s"></span>
+    <span class="tw" style="left:30%;top:34%;width:8px;height:8px;animation-delay:2.4s"></span>
+    <span class="tw lite" style="left:44%;top:12%;animation-delay:3s"></span>
+    <span class="tw" style="left:57%;top:8%;width:9px;height:9px;animation-delay:.9s"></span>
+    <span class="tw lite" style="left:66%;top:26%;width:8px;height:8px;animation-delay:2s"></span>
+    <span class="tw" style="left:74%;top:16%;animation-delay:1.2s"></span>
+    <span class="tw" style="left:83%;top:38%;width:9px;height:9px;animation-delay:.2s"></span>
+    <span class="tw lite" style="left:88%;top:60%;animation-delay:2.8s"></span>
+    <span class="tw" style="left:78%;top:74%;width:8px;height:8px;animation-delay:1.9s"></span>
+    <span class="tw lite" style="left:38%;top:78%;width:9px;height:9px;animation-delay:3.4s"></span>
+    <span class="shoot" style="left:62%;top:10%"></span>
+    <span class="shoot" style="left:20%;top:16%;width:96px;animation-delay:4.5s"></span>
+    <span class="shoot" style="left:74%;top:46%;width:72px;animation-delay:8.2s"></span>
+  </div>
+</div>
+
+<script is:inline>
+  const heroSlideData = [
+    {
+      subheading: 'Signal-built streetwear for after-dark movement.',
+      body: 'A moon-framed half zip built around orbital paneling, technical weight, and a silhouette that holds its shape from street level to deep field.',
+      transmission: 'Transmission 01 / lunar shell active',
+    },
+    {
+      subheading: 'Graphic essentials tuned for daily orbit.',
+      body: 'A clean drift tee with cosmic placement graphics, soft structure, and a relaxed profile made to layer under outer shells or stand alone.',
+      transmission: 'Transmission 02 / drift signal locked',
+    },
+    {
+      subheading: 'Minimal mark, maximum frequency.',
+      body: 'A stripped-back staple focused on proportion, weight, and a single orbital mark for low-noise fits with a sharp signal.',
+      transmission: 'Transmission 03 / core mark online',
+    },
+    {
+      subheading: 'Layered utility with a future-facing cut.',
+      body: 'A half zip shell shaped for movement, built with strong seams, compact volume, and a modular look that sits between sportswear and streetwear.',
+      transmission: 'Transmission 04 / shell layer active',
+    },
+    {
+      subheading: 'Washed texture from the edge of the signal.',
+      body: 'An acid-wash tee with a deep-field finish, heavier hand feel, and a graphic presence designed to anchor the capsule.',
+      transmission: 'Transmission 05 / horizon field open',
+    },
+  ];
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const slides = Array.from(document.querySelectorAll('[data-hero-slide]'));
+    const dots = Array.from(document.querySelectorAll('[data-hero-dot]'));
+    const copyTargets = {
+      subheading: document.querySelector('[data-hero-copy="subheading"]'),
+      body: document.querySelector('[data-hero-copy="body"]'),
+      transmission: document.querySelector('[data-hero-copy="transmission"]'),
+    };
+    const slideCount = Math.min(slides.length, dots.length);
+    let activeSlide = 0;
+    let heroSlideTimer;
+
+    if (!slideCount) return;
+
+    const setHeroSlide = (nextIndex) => {
+      activeSlide = ((nextIndex % slideCount) + slideCount) % slideCount;
+
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === activeSlide);
+      });
+
+      dots.forEach((dot, index) => {
+        const isActive = index === activeSlide;
+        dot.classList.toggle('on', isActive);
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+
+      const copy = heroSlideData[activeSlide];
+      if (copyTargets.subheading && copy) {
+        copyTargets.subheading.textContent = copy.subheading;
+      }
+      if (copyTargets.body && copy) {
+        copyTargets.body.textContent = copy.body;
+      }
+      if (copyTargets.transmission && copy) {
+        copyTargets.transmission.textContent = copy.transmission;
+      }
+    };
+
+    const startHeroAutoplay = () => {
+      window.clearInterval(heroSlideTimer);
+      heroSlideTimer = window.setInterval(() => {
+        setHeroSlide(activeSlide + 1);
+      }, 7000);
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        setHeroSlide(Number(dot.getAttribute('data-hero-dot')) || 0);
+        startHeroAutoplay();
+      });
+    });
+
+    setHeroSlide(0);
+    startHeroAutoplay();
+
+  });
+</script>
+
+<style>
+  .heroBg {
+    --scene-x: 62%;
+    --scene-y: 50%;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    overflow: visible;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.9s ease 0.25s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
+  }
+
+  body.loaded .heroBg {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cosmo {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 47%;
+  }
+
+  #cosmoBack {
+    z-index: 1;
+  }
+
+  #cosmoFront {
+    z-index: 3;
+  }
+
+  .modelWrap {
+    position: absolute;
+    left: var(--scene-x);
+    bottom: -2vh;
+    z-index: 2;
+    width: min(38vw, 430px);
+    height: min(78vh, 80%);
+    transform: translateX(-50%);
+    transform-origin: 50% 8%;
+  }
+
+  .modelHero {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    object-position: center bottom;
+    opacity: 0;
+    filter: none;
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0) scale(0.98);
+    transform-origin: 50% 100%;
+    transition:
+      opacity 0.18s linear,
+      transform 0.18s linear;
+  }
+
+  .modelHero.active {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    animation: heroGlitchIn 0.46s steps(2, end);
+  }
+
+  .moon {
+    position: absolute;
+    left: var(--scene-x);
+    top: var(--scene-y);
+    width: min(76vh, 46vw);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow:
+      0 0 70px 18px rgba(255, 255, 255, 0.65),
+      0 0 190px 60px rgba(242, 243, 244, 0.55),
+      inset -30px -40px 90px rgba(181, 188, 196, 0.55),
+      inset 16px 22px 60px rgba(255, 255, 255, 0.9);
+    transform: translate(-50%, -50%);
+  }
+
+  .moon img {
+    position: absolute;
+    left: -6%;
+    top: -6%;
+    width: 112%;
+    height: 112%;
+    object-fit: cover;
+    animation: moonSpin 260s linear infinite;
+  }
+
+  .moon::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 33% 27%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 48%),
+      radial-gradient(circle at 74% 82%, rgba(181, 188, 196, 0.5), rgba(181, 188, 196, 0) 52%);
+    content: "";
+  }
+
+  .orbSvg {
+    position: absolute;
+    left: var(--scene-x);
+    top: var(--scene-y);
+    width: min(170vh, 94vw);
+    aspect-ratio: 3 / 2;
+    overflow: visible;
+    transform: translate(-50%, -50%);
+  }
+
+  .oArc {
+    fill: none;
+    stroke: rgba(13, 13, 13, 0.26);
+    stroke-width: 1;
+  }
+
+  .oArc.faint {
+    stroke: rgba(13, 13, 13, 0.13);
+  }
+
+  .oArc.dot {
+    stroke-dasharray: 0.2 7;
+    stroke-linecap: round;
+    stroke-width: 1.6;
+    stroke: rgba(13, 13, 13, 0.34);
+  }
+
+  .oArc.lite {
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 1.1;
+  }
+
+  .oNode.lite {
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 0.8;
+  }
+
+  .cometGlow {
+    stroke: var(--blue);
+    opacity: 0.5;
+  }
+
+  .cometHead {
+    animation: cometPulse 2.6s ease-in-out infinite;
+  }
+
+  .darkPlanet {
+    position: absolute;
+    left: 44%;
+    top: 64%;
+    z-index: 4;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 36%, var(--ink) 74%);
+    box-shadow: 0 10px 22px rgba(13, 13, 13, 0.28);
+    animation: planetFloat 7s ease-in-out infinite alternate;
+  }
+
+  .fx {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+  }
+
+  .tw {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    opacity: 0.7;
+    animation: twinkle 3.8s ease-in-out infinite;
+  }
+
+  .tw::before,
+  .tw::after {
+    position: absolute;
+    background: var(--ink);
+    content: "";
+  }
+
+  .tw::before {
+    left: 50%;
+    top: 0;
+    width: 1.4px;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+
+  .tw::after {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.4px;
+    transform: translateY(-50%);
+  }
+
+  .tw.lite::before,
+  .tw.lite::after {
+    background: rgba(13, 13, 13, 0.4);
+  }
+
+  .shoot {
+    position: absolute;
+    width: 130px;
+    height: 1.6px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(90, 45, 145, 0), rgba(90, 45, 145, 0.9) 55%, rgba(242, 243, 244, 0.95));
+    opacity: 0;
+    transform: rotate(31deg);
+    animation: shoot 12s linear infinite;
+  }
+
+  @keyframes cometPulse {
+    0%,
+    100% {
+      opacity: 0.62;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes heroGlitchIn {
+    0% {
+      opacity: 0;
+      clip-path: inset(0 0 82% 0);
+      filter: none;
+      transform: translate(-6px, 0) skewX(-1.2deg) scale(0.995);
+    }
+
+    18% {
+      opacity: 1;
+      clip-path: inset(18% 0 58% 0);
+      filter: drop-shadow(3px 0 0 rgba(0, 21, 186, 0.34));
+      transform: translate(5px, -1px) skewX(1.4deg);
+    }
+
+    36% {
+      clip-path: inset(64% 0 20% 0);
+      filter: drop-shadow(-3px 0 0 rgba(0, 21, 186, 0.26));
+      transform: translate(-4px, 1px) skewX(-1.2deg);
+    }
+
+    62% {
+      clip-path: inset(0 0 0 0);
+      filter: none;
+      transform: translate(1px, 0) scale(1.004);
+    }
+
+    100% {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      filter: none;
+      transform: none;
+    }
+  }
+
+  @keyframes moonSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes planetFloat {
+    from {
+      transform: translateY(-4px);
+    }
+
+    to {
+      transform: translateY(5px);
+    }
+  }
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.8);
+    }
+
+    50% {
+      opacity: 0.95;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes shoot {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(31deg);
+    }
+
+    2% {
+      opacity: 0.95;
+    }
+
+    8% {
+      opacity: 0;
+      transform: translate3d(430px, 258px, 0) rotate(31deg);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate3d(430px, 258px, 0) rotate(31deg);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .heroBg {
+      --scene-x: 50%;
+      inset: 39% auto 0 0;
+    }
+
+    .moon {
+      left: 50%;
+      width: min(62vw, 360px);
+    }
+
+    .orbSvg {
+      left: 50%;
+      width: 118vw;
+    }
+
+    .modelWrap {
+      left: 50%;
+      height: 86%;
+    }
+
+    .darkPlanet {
+      left: 26%;
+      top: 62%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .moon img,
+    .modelWrap,
+    .cometHead,
+    .darkPlanet,
+    .tw,
+    .shoot {
+      animation: none;
+    }
+  }
+</style>

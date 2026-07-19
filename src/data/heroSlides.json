@@ -1,0 +1,37 @@
+[
+  {
+    "image": "/assets/products/hero-slides/01-orbit-half-zip-moon.webp",
+    "alt": "EXO EVA X orbit half zip",
+    "subheading": "Signal-built streetwear for after-dark movement.",
+    "body": "A moon-framed half zip built around orbital paneling, technical weight, and a silhouette that holds its shape from street level to deep field.",
+    "transmission": "Transmission 01 / lunar shell active"
+  },
+  {
+    "image": "/assets/products/hero-slides/02-stellar-drift-tee.webp",
+    "alt": "Stellar drift tee",
+    "subheading": "Graphic essentials tuned for daily orbit.",
+    "body": "A clean drift tee with cosmic placement graphics, soft structure, and a relaxed profile made to layer under outer shells or stand alone.",
+    "transmission": "Transmission 02 / drift signal locked"
+  },
+  {
+    "image": "/assets/products/hero-slides/03-one-point-tee.webp",
+    "alt": "One point tee",
+    "subheading": "Minimal mark, maximum frequency.",
+    "body": "A stripped-back staple focused on proportion, weight, and a single orbital mark for low-noise fits with a sharp signal.",
+    "transmission": "Transmission 03 / core mark online"
+  },
+  {
+    "image": "/assets/products/hero-slides/04-orbit-half-zip.webp",
+    "alt": "Orbit half zip",
+    "subheading": "Layered utility with a future-facing cut.",
+    "body": "A half zip shell shaped for movement, built with strong seams, compact volume, and a modular look that sits between sportswear and streetwear.",
+    "transmission": "Transmission 04 / shell layer active"
+  },
+  {
+    "image": "/assets/products/hero-slides/05-event-horizon-tee.webp",
+    "alt": "Event horizon acid wash tee",
+    "subheading": "Washed texture from the edge of the signal.",
+    "body": "An acid-wash tee with a deep-field finish, heavier hand feel, and a graphic presence designed to anchor the capsule.",
+    "transmission": "Transmission 05 / horizon field open"
+  }
+]
