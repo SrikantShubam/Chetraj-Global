@@ -1,0 +1,456 @@
+---
+import { existsSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Container from './Container.astro';
+
+const LATEST_RESPONSIVE_WIDTHS = [320, 480, 640];
+const LATEST_RESPONSIVE_IMAGE_SIZES = '(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc((100vw - 56px) / 2), 320px';
+const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
+
+const getResponsiveImage = (src: string) => {
+  const extension = extname(src);
+  if (!extension) return null;
+
+  const basePath = src.slice(0, -extension.length);
+  const variants = LATEST_RESPONSIVE_WIDTHS.map((width) => {
+    const publicPath = `${basePath}-${width}w.webp`;
+    const filePath = join(projectRoot, ...publicPath.slice(1).split('/'));
+    return { width, publicPath, filePath };
+  }).filter((variant) => existsSync(variant.filePath));
+
+  if (!variants.length) return null;
+
+  return {
+    srcset: variants.map((variant) => `${variant.publicPath} ${variant.width}w`).join(', '),
+  };
+};
+
+const products = [
+  {
+    id: 'cosmic-raglan',
+    name: 'Cosmic Singularity Raglan',
+    spec: 'Cut & sew - constellation panels',
+    price: 'Rs. 4,999',
+    image: '/assets/reference-extract/latest-transmission/01-cosmic-raglan-card.jpg',
+    hover: '/assets/reference-extract/latest-transmission/01-cosmic-raglan-hover.jpg',
+  },
+  {
+    id: 'onepoint-os',
+    name: 'One Point Tee - Oversized',
+    spec: 'Screen + puff print - contrast stitch',
+    price: 'Rs. 4,499',
+    image: '/assets/reference-extract/latest-transmission/02-onepoint-os-card.jpg',
+    hover: '/assets/reference-extract/latest-transmission/02-onepoint-os-hover.jpg',
+  },
+  {
+    id: 'event-horizon',
+    name: 'Event Horizon Tee - Acid Wash',
+    spec: 'Acid wash - applique label',
+    price: 'Rs. 4,299',
+    image: '/assets/reference-extract/latest-transmission/03-event-horizon-card.jpg',
+    hover: '/assets/reference-extract/latest-transmission/03-event-horizon-hover.jpg',
+  },
+  {
+    id: 'halfzip-eclipse',
+    name: 'Orbit Half-Zip - Eclipse',
+    spec: 'Waffle knit - half-zip',
+    price: 'Rs. 6,499',
+    image: '/assets/reference-extract/latest-transmission/04-halfzip-eclipse-card.jpg',
+    hover: '/assets/reference-extract/latest-transmission/04-halfzip-eclipse-hover.jpg',
+  },
+  {
+    id: 'stellar-orbit',
+    name: 'Stellar Drift Tee - Orbit Wash',
+    spec: 'All-over print - engineered fade',
+    price: 'Rs. 3,999',
+    image: '/assets/reference-extract/latest-transmission/05-stellar-orbit-card.jpg',
+    hover: '/assets/reference-extract/latest-transmission/05-stellar-orbit-hover.jpg',
+  },
+  {
+    id: 'gridfall-denim',
+    name: 'Gridfall Wide Denim',
+    spec: 'Wide leg - jacquard checker pocket',
+    price: 'Rs. 7,999',
+    image: '/assets/reference-extract/latest-transmission/06-gridfall-denim-card.jpg',
+    hover: '/assets/reference-extract/latest-transmission/06-gridfall-denim-hover.jpg',
+  },
+];
+---
+
+<section class="latestTransmission" aria-labelledby="latest-transmission-title">
+  <Container>
+    <div class="secHead">
+      <div>
+        <div class="kick">New arrivals / Fall 2026</div>
+        <h2 id="latest-transmission-title" class="secTitle">The latest transmission</h2>
+      </div>
+      <a class="linkArrow" href="#/shop/new" aria-label="View all latest transmission products">
+        VIEW ALL →
+      </a>
+    </div>
+
+    <div class="grid">
+      {products.map((product) => {
+        const imageSources = getResponsiveImage(product.image);
+        const hoverSources = getResponsiveImage(product.hover);
+
+        return (
+        <article class="pcard" data-id={product.id}>
+          <div class="pmedia">
+            <img
+              class="imA"
+              src={product.image}
+              srcset={imageSources?.srcset}
+              sizes={LATEST_RESPONSIVE_IMAGE_SIZES}
+              alt={product.name}
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="imB"
+              src={product.hover}
+              srcset={hoverSources?.srcset}
+              sizes={LATEST_RESPONSIVE_IMAGE_SIZES}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              aria-hidden="true"
+            />
+
+            <div class="badges" aria-label="New product">
+              <span class="chip new">New</span>
+            </div>
+
+            <div class="quick">
+              <button class="qbtn" type="button" data-wl={product.id} aria-label="Save to wishlist">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4.2L6 21V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="quickAdd">
+              <button class="btn btn-blue" type="button" data-add={product.id}>ADD TO CART</button>
+            </div>
+          </div>
+
+          <div class="pinfo">
+            <h3 class="pname">{product.name}</h3>
+            <p class="pspec">{product.spec}</p>
+            <div class="pprice">{product.price}</div>
+          </div>
+        </article>
+        );
+      })}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .latestTransmission {
+    position: relative;
+    padding: 104px 0;
+    background: var(--paper);
+  }
+
+  .secHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 26px;
+    margin-bottom: 46px;
+    flex-wrap: wrap;
+  }
+
+  .kick {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--fm);
+    font-size: 11.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(13, 13, 13, 0.72);
+  }
+
+  .kick::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  .secTitle {
+    margin: 16px 0 0;
+    font-family: var(--fh);
+    font-size: clamp(30px, 3.6vw, 52px);
+    font-weight: 750;
+    line-height: 1.03;
+    letter-spacing: -0.022em;
+  }
+
+  .linkArrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid transparent;
+    font-family: var(--fm);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: border-color 0.25s, color 0.25s;
+  }
+
+  .linkArrow:hover {
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 22px;
+  }
+
+  .pcard {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s;
+  }
+
+  .pcard:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--sh);
+  }
+
+  .pmedia {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: #E7E9EC;
+  }
+
+  .pmedia img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: opacity 0.5s ease, transform 0.8s ease;
+  }
+
+  .pmedia .imB {
+    opacity: 0;
+  }
+
+  .pcard:hover .imB {
+    opacity: 1;
+  }
+
+  .pcard:hover .imA {
+    transform: scale(1.04);
+  }
+
+  .badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .chip {
+    width: max-content;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-family: var(--fm);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .chip.new {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .quick {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .pcard:hover .quick {
+    opacity: 1;
+    transform: none;
+  }
+
+  .qbtn {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(13, 13, 13, 0.16);
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+  }
+
+  .qbtn:hover {
+    transform: scale(1.08);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .qbtn.wld {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .qbtn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .quickAdd {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .pcard:hover .quickAdd {
+    opacity: 1;
+    transform: none;
+  }
+
+  .quickAdd .btn {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    font-family: var(--fo);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+
+  .btn-blue {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .btn-blue:hover {
+    background: var(--blue-hi);
+  }
+
+  .pinfo {
+    padding: 15px 17px 19px;
+  }
+
+  .pname {
+    margin: 0;
+    font-family: var(--fh);
+    font-size: 15.5px;
+    font-weight: 650;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+
+  .pspec {
+    margin: 4px 0 0;
+    font-family: var(--fm);
+    font-size: 10px;
+    line-height: 1.45;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .pprice {
+    display: flex;
+    gap: 9px;
+    align-items: baseline;
+    margin-top: 9px;
+    font-family: var(--fm);
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .latestTransmission {
+      padding: 86px 0;
+    }
+
+    .secHead {
+      margin-bottom: 34px;
+    }
+
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .latestTransmission {
+      padding: 76px 0;
+    }
+
+    .secHead {
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .secTitle {
+      max-width: 9ch;
+      font-size: 36px;
+      line-height: 0.98;
+    }
+
+    .linkArrow {
+      font-size: 10px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .quickAdd {
+      display: none;
+    }
+  }
+</style>

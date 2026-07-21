@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "tops",
+    "class": "catTile rv",
+    "alt": "Tops",
+    "title": "Tops",
+    "subtitle": "29 pieces",
+    "soon": false,
+    "image": "/assets/reference-extract/trajectory/01-tops.jpg"
+  },
+  {
+    "slug": "shirts",
+    "class": "catTile rv",
+    "alt": "Shirts & polos",
+    "title": "Shirts",
+    "subtitle": "02 pieces",
+    "soon": false,
+    "image": "/assets/reference-extract/trajectory/02-shirts.jpg"
+  },
+  {
+    "slug": "bottoms",
+    "class": "catTile rv",
+    "alt": "Bottoms",
+    "title": "Bottoms",
+    "subtitle": "02 pieces",
+    "soon": false,
+    "image": "/assets/reference-extract/trajectory/03-bottoms.jpg"
+  },
+  {
+    "slug": "outerwear",
+    "class": "catTile soon rv",
+    "alt": "Outerwear \u2014 coming soon",
+    "title": "Outerwear",
+    "subtitle": "In development",
+    "soon": true,
+    "image": "/assets/reference-extract/trajectory/04-outerwear.jpg"
+  }
+]

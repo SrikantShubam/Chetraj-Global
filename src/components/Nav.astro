@@ -137,9 +137,37 @@ const iconButtons = [
   const logoBall = document.querySelector('#navLogoBall');
   const logoLink = document.querySelector('.logopill');
   let logoRunning = false;
+  let lastScrollY = window.scrollY;
+  let navTicking = false;
 
   const setHeaderState = () => {
     header?.classList.toggle('scrolled', window.scrollY > 12);
+  };
+
+  const syncHeaderVisibility = () => {
+    navTicking = false;
+    if (!header) return;
+
+    const currentScrollY = Math.max(window.scrollY, 0);
+    const menuOpen = menu?.classList.contains('open') ?? false;
+    const scrollingDown = currentScrollY > lastScrollY;
+    const scrollingUp = currentScrollY < lastScrollY;
+
+    if (currentScrollY < 80 || menuOpen) {
+      header.classList.remove('navHidden');
+    } else if (scrollingDown) {
+      header.classList.add('navHidden');
+    } else if (scrollingUp) {
+      header.classList.remove('navHidden');
+    }
+
+    lastScrollY = currentScrollY;
+  };
+
+  const requestHeaderVisibility = () => {
+    if (navTicking) return;
+    navTicking = true;
+    requestAnimationFrame(syncHeaderVisibility);
   };
 
   const setActiveNav = () => {
@@ -151,6 +179,7 @@ const iconButtons = [
 
   const closeMenu = () => {
     menu?.classList.remove('open');
+    header?.classList.remove('navHidden');
     menuButton?.classList.remove('open');
     menuButton?.classList.add('close');
     menuButton?.setAttribute('aria-expanded', 'false');
@@ -158,6 +187,7 @@ const iconButtons = [
 
   menuButton?.addEventListener('click', () => {
     const isOpen = menu?.classList.toggle('open') ?? false;
+    header?.classList.remove('navHidden');
     menuButton.classList.toggle('open', isOpen);
     menuButton.classList.toggle('close', !isOpen);
     menuButton.setAttribute('aria-expanded', String(isOpen));
@@ -200,9 +230,13 @@ const iconButtons = [
     requestAnimationFrame(step);
   });
 
-  window.addEventListener('scroll', setHeaderState, { passive: true });
+  window.addEventListener('scroll', () => {
+    setHeaderState();
+    requestHeaderVisibility();
+  }, { passive: true });
   window.addEventListener('hashchange', setActiveNav);
   setHeaderState();
+  syncHeaderVisibility();
   setActiveNav();
 </script>
 
@@ -218,7 +252,13 @@ const iconButtons = [
     right: 0;
     z-index: 70;
     padding: 10px 0;
-    transition: padding 0.35s;
+    transform: translateY(0);
+    transition: padding 0.35s, transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform;
+  }
+
+  header.navHidden {
+    transform: translateY(-120%);
   }
 
   .navFrame {

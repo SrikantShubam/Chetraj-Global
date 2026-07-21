@@ -18,14 +18,17 @@
         stroke-width="23.2"
       />
       <circle
-        id="loaderLogoBall"
         cx="165.23"
         cy="33.51"
         r="30.5"
         fill="currentColor"
         stroke="var(--steel)"
         stroke-width="4"
-      />
+      >
+        <animateMotion dur="2.1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1">
+          <mpath href="#loaderLogoTrack" />
+        </animateMotion>
+      </circle>
     </svg>
     <div class="loaderText">The Orbit Society<br />Entering orbit...</div>
   </div>
@@ -33,37 +36,33 @@
 
 <script is:inline>
   const loader = document.querySelector('#siteLoader');
-  const loaderTrack = document.querySelector('#loaderLogoTrack');
-  const loaderBall = document.querySelector('#loaderLogoBall');
-  let loaderFrame = 0;
-  const loaderStart = performance.now();
-  const loaderDuration = 2100;
-
-  const animateLoaderLogo = (now) => {
-    if (!loader || !loaderTrack || !loaderBall || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
-    const trackLength = loaderTrack.getTotalLength();
-    const progress = ((now - loaderStart) % loaderDuration) / loaderDuration;
-    const eased = progress * progress * (3 - 2 * progress);
-    const point = loaderTrack.getPointAtLength(eased * trackLength);
-    loaderBall.setAttribute('cx', String(point.x));
-    loaderBall.setAttribute('cy', String(point.y));
-    loaderFrame = requestAnimationFrame(animateLoaderLogo);
-  };
+  let minimumDelayElapsed = false;
+  let initialContentReady = false;
+  let loaderHidden = false;
 
   const hideLoader = () => {
-    if (!loader) return;
+    if (!loader || loaderHidden) return;
+    loaderHidden = true;
     document.body.classList.add('loaded');
     loader.classList.add('off');
-    window.cancelAnimationFrame(loaderFrame);
+    window.dispatchEvent(new CustomEvent('orbit:loader-hidden'));
   };
 
-  requestAnimationFrame(animateLoaderLogo);
-  window.addEventListener('load', () => {
-    window.setTimeout(hideLoader, 650);
+  const maybeHideLoader = () => {
+    if (!minimumDelayElapsed || !initialContentReady) return;
+    hideLoader();
+  };
+
+  window.setTimeout(() => {
+    minimumDelayElapsed = true;
+    maybeHideLoader();
+  }, 850);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    initialContentReady = true;
+    maybeHideLoader();
   }, { once: true });
+
   window.setTimeout(hideLoader, 2800);
 </script>
 

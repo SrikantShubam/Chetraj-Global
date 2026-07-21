@@ -3,22 +3,27 @@ import ProductStripCard from './ProductStripCard.astro';
 
 const transitionModels = [
   {
+    name: 'Raglan Signal Tee',
     image: '/assets/transition-models/model-raglan-front-01.webp',
     alt: 'Orbit Society raglan front portrait',
   },
   {
+    name: 'Raglan Signal Tee',
     image: '/assets/transition-models/model-raglan-full-01.webp',
     alt: 'Orbit Society raglan full body model',
   },
   {
+    name: 'Stellar Dust Tee',
     image: '/assets/transition-models/model-stellar-front-01.webp',
     alt: 'Orbit Society stellar tee front portrait',
   },
   {
+    name: 'Stellar Dust Tee',
     image: '/assets/transition-models/model-stellar-full-01.webp',
     alt: 'Orbit Society stellar tee full body model',
   },
   {
+    name: 'One Point Orbit Tee',
     image: '/assets/transition-models/model-onepoint-front-01.webp',
     alt: 'Orbit Society one point tee front portrait',
   },
@@ -38,9 +43,10 @@ const transitionModels = [
               <ProductStripCard
                 image={item.image}
                 alt={item.alt}
+                name={item.name}
                 index={index}
                 tone={index % 2 === 0 ? 'blue' : 'white'}
-                eager={index < transitionModels.length}
+	                eager={false}
               />
             ))
           }
@@ -60,6 +66,7 @@ const transitionModels = [
   const transitionBelt = document.querySelector('[data-transition-belt]');
 
   if (transitionBelt) {
+    const startTransitionLoop = () => {
     let offset = 0;
     let velocity = 0;
     let setWidth = 0;
@@ -139,6 +146,21 @@ const transitionModels = [
     };
 
     requestAnimationFrame(loop);
+    };
+
+    const mobile = matchMedia('(max-width: 900px)');
+
+    if (mobile.matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        startTransitionLoop();
+      }, { rootMargin: '0px 0px 320px' });
+
+      observer.observe(transitionBelt);
+    } else {
+      startTransitionLoop();
+    }
   }
 </script>
 
@@ -163,7 +185,6 @@ const transitionModels = [
     position: absolute;
     top: 13vh;
     left: 6vw;
-    display: none;
     font-family: var(--fd);
     font-size: clamp(26px, 3vw, 46px);
     letter-spacing: 0.02em;
@@ -255,7 +276,7 @@ const transitionModels = [
 
   @media (max-width: 900px) {
     .transitionLayer {
-      --mobile-transition-blur-overlap: 30px;
+      --mobile-transition-blur-overlap: 70px;
       --mobile-transition-blur-height: 96px;
       position: relative;
       inset: auto;

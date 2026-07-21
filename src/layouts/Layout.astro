@@ -36,5 +36,34 @@ const {
       <slot />
     </main>
     <Footer />
+    <script>
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      document.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) return;
+
+        const link = event.target.closest('a[href^="#"]');
+        if (!(link instanceof HTMLAnchorElement)) return;
+
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#' || hash.startsWith('#/')) return;
+
+        const target = document.querySelector(hash);
+        if (!target) return;
+
+        event.preventDefault();
+
+        const header = document.querySelector('header');
+        const headerOffset = (header?.getBoundingClientRect().height ?? 0) + 16;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+        window.scrollTo({
+          top: Math.max(targetTop, 0),
+          behavior: reducedMotion.matches ? 'auto' : 'smooth',
+        });
+
+        history.pushState(null, '', hash);
+      });
+    </script>
   </body>
 </html>

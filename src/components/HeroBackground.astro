@@ -1,10 +1,51 @@
 ---
+import { existsSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import heroSlides from '../data/heroSlides.json';
+
+const HERO_RESPONSIVE_WIDTHS = [360, 480];
+const MOON_RESPONSIVE_WIDTHS = [380, 520, 760];
+const HERO_RESPONSIVE_IMAGE_SIZES = '(max-width: 900px) 360px, 480px';
+const MOON_RESPONSIVE_IMAGE_SIZES = '(max-width: 560px) 380px, (max-width: 900px) 430px, 46vw';
+const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
+
+const getResponsiveImage = (src: string, widths = HERO_RESPONSIVE_WIDTHS) => {
+  const extension = extname(src);
+  if (!extension) return null;
+
+  const basePath = src.slice(0, -extension.length);
+  const variants = widths.map((width) => {
+    const publicPath = `${basePath}-${width}w.webp`;
+    const filePath = join(projectRoot, ...publicPath.slice(1).split('/'));
+    return { width, publicPath, filePath };
+  }).filter((variant) => existsSync(variant.filePath));
+
+  if (!variants.length) return null;
+
+  return {
+    srcset: variants.map((variant) => `${variant.publicPath} ${variant.width}w`).join(', '),
+  };
+};
+
+const heroSlideImages = heroSlides.map((slide) => ({
+  ...slide,
+  responsiveImage: getResponsiveImage(slide.image),
+}));
+const moonImage = getResponsiveImage('/hero-moon-texture.webp', MOON_RESPONSIVE_WIDTHS);
 ---
 
 <div class="heroBg full-bleed" aria-hidden="true">
   <div class="cosmo" id="cosmoBack">
-    <div class="moon"><img src="/hero-moon-texture.webp" alt="" /></div>
+    <div class="moon">
+      <img
+        src="/hero-moon-texture.webp"
+        srcset={moonImage?.srcset}
+        sizes={MOON_RESPONSIVE_IMAGE_SIZES}
+        alt=""
+        decoding="async"
+      />
+    </div>
     <svg class="orbSvg orbAnim" viewBox="0 0 1200 800">
       <defs>
         <radialGradient id="heroNodeGradBack" cx="32%" cy="28%" r="76%">
@@ -37,15 +78,19 @@ import heroSlides from '../data/heroSlides.json';
     </svg>
   </div>
   <div class="modelWrap" id="modelWrap">
-    {heroSlides.map((slide, index) => (
-      <img
-        class:list={['modelHero', index === 0 && 'active']}
-        src={slide.image}
-        alt={slide.alt}
-        data-hero-slide={index}
-        loading={index === 0 ? 'eager' : 'lazy'}
-      />
-    ))}
+	    {heroSlideImages.map((slide, index) => (
+	      <img
+	        class:list={['modelHero', index === 0 && 'active']}
+	        src={slide.image}
+	        srcset={slide.responsiveImage ? slide.responsiveImage.srcset : undefined}
+	        sizes={slide.responsiveImage ? HERO_RESPONSIVE_IMAGE_SIZES : undefined}
+	        alt={slide.alt}
+	        data-hero-slide={index}
+	        loading={index === 0 ? 'eager' : 'lazy'}
+	        fetchpriority={index === 0 ? 'high' : undefined}
+	        decoding="async"
+	      />
+	    ))}
   </div>
   <div class="cosmo" id="cosmoFront">
     <svg class="orbSvg orbAnim" viewBox="0 0 1200 800">
@@ -145,6 +190,15 @@ import heroSlides from '../data/heroSlides.json';
   ];
 
   window.addEventListener('DOMContentLoaded', () => {
+    const orbitSvgs = Array.from(document.querySelectorAll('.orbSvg')).filter(
+      (svg) => typeof svg.pauseAnimations === 'function' && typeof svg.unpauseAnimations === 'function',
+    );
+
+    orbitSvgs.forEach((svg) => svg.pauseAnimations());
+    window.addEventListener('orbit:loader-hidden', () => {
+      orbitSvgs.forEach((svg) => svg.unpauseAnimations());
+    }, { once: true });
+
     const slides = Array.from(document.querySelectorAll('[data-hero-slide]'));
     const dots = Array.from(document.querySelectorAll('[data-hero-dot]'));
     const copyTargets = {
@@ -156,6 +210,7 @@ import heroSlides from '../data/heroSlides.json';
     let activeSlide = 0;
     let heroSlideTimer;
     let isScrollLocked = false;
+    const desktop = matchMedia('(min-width: 901px)');
 
     if (!slideCount) return;
 
@@ -198,9 +253,8 @@ import heroSlides from '../data/heroSlides.json';
 
     const syncScrollLock = () => {
       const stage = document.querySelector('[data-hero-morph-stage]');
-      const desktop = window.matchMedia('(min-width: 901px)').matches;
 
-      if (!stage || !desktop) {
+      if (!stage || !desktop.matches) {
         if (isScrollLocked) {
           isScrollLocked = false;
           startHeroAutoplay();
@@ -231,9 +285,11 @@ import heroSlides from '../data/heroSlides.json';
 
     setHeroSlide(0);
     startHeroAutoplay();
-    syncScrollLock();
-    window.addEventListener('scroll', syncScrollLock, { passive: true });
-    window.addEventListener('resize', syncScrollLock);
+    if (desktop.matches) {
+      syncScrollLock();
+      window.addEventListener('scroll', syncScrollLock, { passive: true });
+      window.addEventListener('resize', syncScrollLock);
+    }
 
   });
 </script>
@@ -624,6 +680,22 @@ import heroSlides from '../data/heroSlides.json';
       bottom: -18%;
       width: min(102vw, 390px);
       height: 100%;
+    }
+  }
+
+  @media (min-width: 721px) and (max-width: 900px) {
+    .heroBg {
+      --mobile-hero-bg-top: 352px;
+      --scene-x: 88%;
+      --scene-y: 62%;
+      height: 520px;
+    }
+
+    .modelWrap {
+      left: calc(86% + 2vw);
+      bottom: -16%;
+      width: min(52vw, 430px);
+      height: 112%;
     }
   }
 

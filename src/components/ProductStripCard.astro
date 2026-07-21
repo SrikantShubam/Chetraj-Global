@@ -1,8 +1,13 @@
 ---
+import { existsSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 interface Props {
   href?: string;
   image: string;
   alt: string;
+  name: string;
   scale?: number;
   tone?: 'blue' | 'white';
   eager?: boolean;
@@ -13,11 +18,38 @@ const {
   href = '#/shop',
   image,
   alt,
+  name,
   scale = 1,
   tone = 'white',
   eager = false,
   index = 0,
 } = Astro.props;
+
+const RESPONSIVE_WIDTHS = [220, 320, 430];
+const RESPONSIVE_IMAGE_SIZES = '(max-width: 900px) 42vw, 215px';
+const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
+
+const getResponsiveImage = (src: string) => {
+  if (!src.startsWith('/assets/transition-models/')) return null;
+
+  const extension = extname(src);
+  if (!extension) return null;
+
+  const basePath = src.slice(0, -extension.length);
+  const variants = RESPONSIVE_WIDTHS.map((width) => {
+    const publicPath = `${basePath}-${width}w${extension}`;
+    const filePath = join(projectRoot, ...publicPath.slice(1).split('/'));
+    return { width, publicPath, filePath };
+  });
+
+  if (!variants.every((variant) => existsSync(variant.filePath))) return null;
+
+  return {
+    srcset: variants.map((variant) => `${variant.publicPath} ${variant.width}w`).join(', '),
+  };
+};
+
+const responsiveImage = getResponsiveImage(image);
 ---
 
 <a
@@ -28,12 +60,33 @@ const {
   style={`--product-scale: ${scale};`}
 >
   <span class="productCardInner">
-    <img src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} />
+    <img
+      src={image}
+      srcset={responsiveImage ? responsiveImage.srcset : undefined}
+      sizes={responsiveImage ? RESPONSIVE_IMAGE_SIZES : undefined}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={responsiveImage ? 'async' : undefined}
+    />
+    <span class="productHover" aria-hidden="true">
+      <svg class="productLogo" viewBox="-34 -34 268 214">
+        <path
+          d="M165.23,33.51 L168.01,27.33 A29.25 29.25 0 0 1 185.25,54 L185.25,102 A29.25 29.25 0 0 1 156,131.25 L44,131.25 A29.25 29.25 0 0 1 14.75,102 L14.75,54 A29.25 29.25 0 0 1 44,24.75 L156,24.75 A29.25 29.25 0 0 1 168.01,27.33 L165.23,33.51"
+          fill="none"
+          stroke="none"
+        />
+        <rect x="14.75" y="24.75" width="170.5" height="106.5" rx="29.25" fill="none" stroke="#fff" stroke-width="23.2" />
+        <circle cx="165.23" cy="33.51" r="30.5" fill="#fff" stroke="transparent" stroke-width="4" />
+      </svg>
+      <span class="productName">{name}</span>
+    </span>
   </span>
 </a>
 
 <style>
   .productCard {
+    --product-logo-size: 58px;
+    position: relative;
     flex: 0 0 auto;
     width: clamp(150px, 12.6vw, 215px);
     aspect-ratio: 3 / 4;
@@ -46,6 +99,7 @@ const {
   }
 
   .productCardInner {
+    position: relative;
     display: grid;
     width: 100%;
     height: 100%;
@@ -60,7 +114,53 @@ const {
     object-position: center top;
     transform: scale(1);
     transform-origin: 50% 50%;
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition:
+      opacity 0.35s ease,
+      filter 0.35s ease,
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .productHover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    color: #fff;
+    opacity: 0;
+    text-align: center;
+    transform: translateY(10px);
+    transition:
+      opacity 0.28s ease,
+      transform 0.36s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .productHover::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(13, 13, 13, 0.34);
+    content: "";
+    transition: background 0.28s ease;
+  }
+
+  .productLogo {
+    width: var(--product-logo-size, 34px);
+    height: auto;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.22));
+  }
+
+  .productName {
+    max-width: 12ch;
+    font-family: var(--fd);
+    font-size: clamp(11px, 0.9vw, 15px);
+    letter-spacing: 0.12em;
+    line-height: 1.28;
+    text-transform: uppercase;
   }
 
   .productCard:hover img,
@@ -68,20 +168,47 @@ const {
     transform: scale(1.04);
   }
 
+  .productCard:hover .productHover,
+  .productCard:focus-visible .productHover {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   .productCard.blue img {
     mix-blend-mode: luminosity;
-    filter: contrast(1.04);
+    filter: contrast(1.04) saturate(1.12);
     opacity: 0.88;
+  }
+
+  .productCard.blue .productHover::before {
+    background:
+      radial-gradient(circle at 50% 45%, rgba(0, 21, 186, 0.42), rgba(0, 21, 186, 0.72) 68%),
+      rgba(0, 21, 186, 0.34);
+  }
+
+  .productCard.blue:hover img,
+  .productCard.blue:focus-visible img {
+    filter: contrast(1.14) saturate(1.35);
+    opacity: 0.96;
   }
 
   @media (max-width: 900px) {
     .productCard {
+      --product-logo-size: 54px;
       width: clamp(150px, 42vw, 210px);
     }
   }
 
+  @media (max-width: 560px) {
+    .productCard {
+      --product-logo-size: 50px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .productCard img {
+    .productCard img,
+    .productHover,
+    .productHover::before {
       transition: none;
     }
   }

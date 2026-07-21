@@ -1,0 +1,276 @@
+---
+const attributes = [
+  'Visionary',
+  'Bold',
+  'Intelligent',
+  'Confident',
+  'Authentic',
+  'Minimal',
+  'Progressive',
+  'Community-driven',
+  'Premium',
+  'Timeless',
+];
+---
+
+<section class="manifesto" aria-labelledby="society-title">
+  <div class="stars"></div>
+  <svg class="manOrbit" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(242,243,244,.5)" stroke-width=".7"></circle>
+    <circle cx="100" cy="100" r="62" fill="none" stroke="rgba(242,243,244,.3)" stroke-width=".5"></circle>
+    <g class="spinA"><circle cx="100" cy="14" r="5" fill="#3D5CFF"></circle></g>
+    <g class="spinB"><circle cx="38" cy="100" r="3" fill="#F2F3F4"></circle></g>
+  </svg>
+
+  <div class="manIn">
+    <div class="kick rv">The Society</div>
+    <h2 id="society-title" class="rv">
+      Beyond trends.<br />
+      <em>Beyond Earth.</em>
+    </h2>
+    <p class="lead rv">
+      The Orbit Society transforms clothing into a symbol of identity, community and exploration &mdash; inviting you to become part of a society that exists beyond trends, and beyond Earth. Bold yet refined: the energy of street culture, the sophistication of timeless luxury.
+    </p>
+    <div class="attrs rv">
+      {attributes.map((attribute) => <span class="attr">{attribute}</span>)}
+    </div>
+    <div class="manCta rv">
+      <a class="btn btn-glight" href="#/info/story">Read our story</a>
+      <button class="btn btn-paper" type="button" data-act="news">Join the Society</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    min-height: 100vh;
+    align-items: center;
+    padding: 130px 0;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.3px 1.3px at 12% 22%, rgba(255, 255, 255, 0.9), transparent 55%),
+      radial-gradient(1px 1px at 32% 68%, rgba(255, 255, 255, 0.7), transparent 55%),
+      radial-gradient(1.6px 1.6px at 54% 14%, rgba(255, 255, 255, 0.85), transparent 55%),
+      radial-gradient(1px 1px at 72% 44%, rgba(255, 255, 255, 0.6), transparent 55%),
+      radial-gradient(1.4px 1.4px at 86% 76%, rgba(255, 255, 255, 0.8), transparent 55%),
+      radial-gradient(1px 1px at 44% 88%, rgba(255, 255, 255, 0.6), transparent 55%),
+      radial-gradient(1.2px 1.2px at 64% 62%, rgba(255, 255, 255, 0.7), transparent 55%),
+      radial-gradient(1px 1px at 22% 48%, rgba(255, 255, 255, 0.55), transparent 55%),
+      radial-gradient(1.1px 1.1px at 92% 18%, rgba(255, 255, 255, 0.7), transparent 55%),
+      radial-gradient(720px 460px at 84% 10%, rgba(90, 45, 145, 0.34), transparent 62%),
+      radial-gradient(820px 560px at 8% 96%, rgba(0, 21, 186, 0.4), transparent 62%);
+  }
+
+  .manOrbit {
+    position: absolute;
+    top: -24%;
+    right: -16%;
+    width: min(1000px, 62vw);
+    opacity: 0.24;
+    pointer-events: none;
+  }
+
+  .manIn {
+    position: relative;
+    z-index: 1;
+    width: var(--container);
+    max-width: 880px;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .kick {
+    display: flex;
+    align-items: center;
+    
+    gap: 10px;
+    font-family: var(--fm);
+    font-size: 11.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(242, 243, 244, 0.75);
+  }
+
+  .kick::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  h2 {
+    margin: 22px 0 26px;
+    font-family: var(--fh);
+    font-size: clamp(40px, 5.8vw, 86px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  h2 em {
+    color: var(--blue-soft);
+    font-style: normal;
+  }
+
+  .lead {
+    max-width: 62ch;
+   
+    color: rgba(242, 243, 244, 0.82);
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+
+  .attrs {
+    display: flex;
+    flex-wrap: wrap;
+  
+    gap: 10px;
+    margin-top: 38px;
+  }
+
+  .attr {
+    padding: 9px 15px;
+    border: 1px solid rgba(242, 243, 244, 0.26);
+    border-radius: 999px;
+    font-family: var(--fm);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+  }
+
+  .attr:hover {
+    border-color: var(--blue-soft);
+    background: rgba(0, 21, 186, 0.35);
+    color: #fff;
+  }
+
+  .manCta {
+    display: flex;
+    flex-wrap: wrap;
+   
+    gap: 14px;
+    margin-top: 44px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 17px 28px;
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    font-family: var(--fd);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.25s, background 0.25s, color 0.25s, border-color 0.25s;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-paper {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .btn-paper:hover {
+    background: #fff;
+  }
+
+  .btn-glight {
+    border-color: rgba(242, 243, 244, 0.5);
+    color: var(--paper);
+  }
+
+  .btn-glight:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .spinA {
+    transform-origin: 100px 100px;
+    animation: spin 72s linear infinite;
+  }
+
+  .spinB {
+    transform-origin: 100px 100px;
+    animation: spin 54s linear infinite reverse;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .manifesto {
+      padding: 108px 0;
+       min-height: 0vh;
+    }
+
+    .manOrbit {
+      width: 94vw;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .manifesto {
+      padding: 72px 0;
+    }
+
+    .manOrbit {
+      top: -18%;
+      right: -34%;
+      width: 132vw;
+    }
+
+    h2 {
+      margin: 14px 0 18px;
+      font-size: 42px;
+    }
+
+    .lead {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .attrs {
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .attr {
+      padding: 7px 11px;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+    }
+
+    .manCta {
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      padding: 14px 18px;
+      font-size: 9.5px;
+    }
+  }
+</style>

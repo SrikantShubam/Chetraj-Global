@@ -67,7 +67,7 @@ const footerColumns: FooterColumn[] = [
     <div class="footGrid">
       {footerColumns.map((column) => (
         <div class="fcol">
-          <h4><b>{column.index}</b>{column.title}</h4>
+          <p class="footLabel"><b>{column.index}</b>{column.title}</p>
           {column.links.map((link) => (
             <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
               {link.icon && <svg><use href={`#${link.icon}`}></use></svg>}
@@ -116,7 +116,7 @@ const footerColumns: FooterColumn[] = [
     border-bottom: 1px solid rgba(242, 243, 244, 0.16);
   }
 
-  .fcol h4 {
+  .footLabel {
     margin-bottom: 20px;
     color: rgba(242, 243, 244, 0.55);
     font-family: var(--fm);
@@ -125,7 +125,7 @@ const footerColumns: FooterColumn[] = [
     text-transform: uppercase;
   }
 
-  .fcol h4 b {
+  .footLabel b {
     margin-right: 8px;
     color: var(--blue-soft);
     font-weight: 500;

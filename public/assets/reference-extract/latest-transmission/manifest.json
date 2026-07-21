@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cosmic-raglan",
+    "name": "Cosmic Singularity Raglan",
+    "spec": "Cut & sew \\u00b7 constellation panels",
+    "price": 4999,
+    "card": "/assets/reference-extract/latest-transmission/01-cosmic-raglan-card.jpg",
+    "hover": "/assets/reference-extract/latest-transmission/01-cosmic-raglan-hover.jpg"
+  },
+  {
+    "id": "onepoint-os",
+    "name": "One Point Tee - Oversized",
+    "spec": "Screen + puff print \\u00b7 contrast stitch",
+    "price": 4499,
+    "card": "/assets/reference-extract/latest-transmission/02-onepoint-os-card.jpg",
+    "hover": "/assets/reference-extract/latest-transmission/02-onepoint-os-hover.jpg"
+  },
+  {
+    "id": "event-horizon",
+    "name": "Event Horizon Tee - Acid Wash",
+    "spec": "Acid wash \\u00b7 appliqu\\u00e9 label",
+    "price": 4299,
+    "card": "/assets/reference-extract/latest-transmission/03-event-horizon-card.jpg",
+    "hover": "/assets/reference-extract/latest-transmission/03-event-horizon-hover.jpg"
+  },
+  {
+    "id": "halfzip-eclipse",
+    "name": "Orbit Half-Zip - Eclipse",
+    "spec": "Waffle knit \\u00b7 half-zip",
+    "price": 6499,
+    "card": "/assets/reference-extract/latest-transmission/04-halfzip-eclipse-card.jpg",
+    "hover": "/assets/reference-extract/latest-transmission/04-halfzip-eclipse-hover.jpg"
+  },
+  {
+    "id": "stellar-orbit",
+    "name": "Stellar Drift Tee - Orbit Wash",
+    "spec": "All-over print \\u00b7 engineered fade",
+    "price": 3999,
+    "card": "/assets/reference-extract/latest-transmission/05-stellar-orbit-card.jpg",
+    "hover": "/assets/reference-extract/latest-transmission/05-stellar-orbit-hover.jpg"
+  },
+  {
+    "id": "gridfall-denim",
+    "name": "Gridfall Wide Denim",
+    "spec": "Wide leg \\u00b7 jacquard checker pocket",
+    "price": 7999,
+    "card": "/assets/reference-extract/latest-transmission/06-gridfall-denim-card.jpg",
+    "hover": "/assets/reference-extract/latest-transmission/06-gridfall-denim-hover.jpg"
+  }
+]
